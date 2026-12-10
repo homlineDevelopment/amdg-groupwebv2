@@ -2,11 +2,12 @@
 /**
  * Hero: "Build Your Business With" + one rotating phrase at a time. Each phrase
  * has a matching white line illustration shown large at low opacity behind
- * the text, cross-fading with the word.
+ * the text, cross-fading with the word. Phrases auto-advance, and can be
+ * swiped left/right (touch or mouse drag) or picked with the indicator dots.
  */
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { hero } from "@/data/home";
 
 const INTERVAL_MS = 2600;
@@ -81,19 +82,74 @@ const illustrations: ReactNode[] = [
   </g>,
 ];
 
-export default function HomeHero() {
-  const [index, setIndex] = useState(0);
-  const reduce = useReducedMotion();
+/** Minimum horizontal drag, in px, that counts as a swipe. */
+const SWIPE_PX = 50;
 
+type Slide = { index: number; dir: 1 | -1; axis: "x" | "y" };
+
+/** Auto-advance slides up; a swipe or dot click slides sideways in its direction. */
+const phraseVariants = {
+  enter: ({ dir, axis }: Slide) => (axis === "x" ? { x: `${dir * 100}%`, opacity: 0 } : { y: "100%", opacity: 0 }),
+  center: { x: "0%", y: "0%", opacity: 1 },
+  exit: ({ dir, axis }: Slide) => (axis === "x" ? { x: `${-dir * 100}%`, opacity: 0 } : { y: "-100%", opacity: 0 }),
+};
+const fadeVariants = { enter: { opacity: 0 }, center: { opacity: 1 }, exit: { opacity: 0 } };
+
+export default function HomeHero() {
+  const [slide, setSlide] = useState<Slide>({ index: 0, dir: 1, axis: "y" });
+  const [paused, setPaused] = useState(false);
+  const drag = useRef<{ x: number; y: number } | null>(null);
+  const reduce = useReducedMotion();
+  const count = hero.phrases.length;
+  const index = slide.index;
+
+  const goTo = useCallback(
+    (next: number, dir: 1 | -1, axis: Slide["axis"]) => setSlide({ index: (next + count) % count, dir, axis }),
+    [count],
+  );
+
+  // Auto-advance; restarts after every change, so a swipe or click gets a full interval.
   useEffect(() => {
-    const t = window.setInterval(() => setIndex((i) => (i + 1) % hero.phrases.length), INTERVAL_MS);
-    return () => window.clearInterval(t);
-  }, []);
+    if (paused) return;
+    const t = window.setTimeout(() => goTo(index + 1, 1, "y"), INTERVAL_MS);
+    return () => window.clearTimeout(t);
+  }, [index, paused, goTo]);
+
+  function onPointerDown(e: React.PointerEvent) {
+    // Leave the buttons and links alone so their clicks still work.
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    drag.current = { x: e.clientX, y: e.clientY };
+    setPaused(true);
+  }
+
+  function onPointerUp(e: React.PointerEvent) {
+    const start = drag.current;
+    drag.current = null;
+    setPaused(false);
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy)) return;
+    // Swipe left = next phrase, swipe right = previous.
+    if (dx < 0) goTo(index + 1, 1, "x");
+    else goTo(index - 1, -1, "x");
+  }
+
+  function onPointerCancel() {
+    drag.current = null;
+    setPaused(false);
+  }
 
   const phrase = hero.phrases[index];
 
   return (
-    <section id="top" className="relative isolate overflow-hidden bg-charcoal">
+    <section
+      id="top"
+      className="relative isolate touch-pan-y overflow-hidden bg-charcoal select-none"
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerCancel}
+    >
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-20 bg-[radial-gradient(55%_50%_at_15%_20%,rgba(242,140,40,0.16),transparent),radial-gradient(45%_45%_at_90%_80%,rgba(255,255,255,0.06),transparent)]"
@@ -126,13 +182,15 @@ export default function HomeHero() {
           {hero.lead}
           <span className="sr-only"> {hero.phrases.join(", ")}</span>
           <span aria-hidden="true" className="relative block h-[2.3em] overflow-hidden text-accent sm:h-[1.15em]">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" custom={slide}>
               <motion.span
                 key={phrase}
                 className="absolute inset-x-0 top-0 block sm:whitespace-nowrap"
-                initial={reduce ? { opacity: 0 } : { y: "100%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                exit={reduce ? { opacity: 0 } : { y: "-100%", opacity: 0 }}
+                custom={slide}
+                variants={reduce ? fadeVariants : phraseVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
                 transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
               >
                 {phrase}
@@ -155,9 +213,23 @@ export default function HomeHero() {
             {hero.secondary.label}
           </Link>
         </div>
-        <div aria-hidden="true" className="mt-14 flex gap-2">
+        {/* Clickable indicators; each has a taller invisible hit area for fingers. */}
+        <div className="mt-12 flex gap-1" role="group" aria-label="Choose a service">
           {hero.phrases.map((p, i) => (
-            <span key={p} className={`h-1 rounded-full transition-all duration-500 ${i === index ? "w-10 bg-accent" : "w-4 bg-white/20"}`} />
+            <button
+              key={p}
+              type="button"
+              aria-label={`Show ${p}`}
+              aria-current={i === index ? "true" : undefined}
+              onClick={() => i !== index && goTo(i, i > index ? 1 : -1, "x")}
+              className="group flex h-8 items-center px-0.5"
+            >
+              <span
+                className={`block h-1 rounded-full transition-all duration-500 ${
+                  i === index ? "w-10 bg-accent" : "w-4 bg-white/20 group-hover:bg-white/50"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>
