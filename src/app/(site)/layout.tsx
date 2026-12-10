@@ -6,6 +6,7 @@ import SiteFooter from "@/components/home/SiteFooter";
 import SiteHeader from "@/components/home/SiteHeader";
 import ModalProvider from "@/components/ModalProvider";
 import ScrollMotion from "@/components/ScrollMotion";
+import TextAppear from "@/components/TextAppear";
 import { siteData } from "@/lib/site-data";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
@@ -18,6 +19,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         Skip to content
       </a>
       <ScrollMotion />
+      <TextAppear />
       <SiteHeader />
       <main id="main" className="flex-1">
         {children}

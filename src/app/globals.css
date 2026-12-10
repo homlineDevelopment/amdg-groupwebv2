@@ -50,6 +50,25 @@ body {
   opacity: max(0, calc(1 - var(--scroll-y, 0) / 650));
 }
 
+/* Text appear transition (driven by TextAppear): fade up out of a soft blur. */
+[data-appear] {
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--appear-delay, 0ms);
+}
+[data-appear="out"] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  filter: blur(6px);
+}
+[data-appear="in"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
 dialog::backdrop {
   background: rgb(0 0 0 / 0.7);
   backdrop-filter: blur(4px);
@@ -62,5 +81,10 @@ dialog::backdrop {
   .hero-parallax {
     transform: none;
     opacity: 1;
+  }
+  [data-appear] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
