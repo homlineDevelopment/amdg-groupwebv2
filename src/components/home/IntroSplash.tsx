@@ -3,9 +3,10 @@
  * Opening screen: the AMDG logo draws itself, then "AMDG Media &
  * Technologies / Creating Creativity / Powered By AMDG Group" appear. There is
  * no button: it closes by itself after ~5s, or at once on any click, tap or
- * key press. Plays on every visit to the home page (each load, refresh or
- * navigation back to it); the site behind it is already rendered, so search
- * engines see the full page.
+ * key press. Plays when the site is opened or refreshed on the home page, but
+ * not when clicking back to Home from another page (in-app navigation keeps
+ * the JS module loaded, so `played` stays true until the next full load).
+ * The site behind it is already rendered, so search engines see the full page.
  */
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -14,13 +15,16 @@ import { brand } from "@/data/home";
 
 /** The intro closes by itself after this long (logo draw + text ≈ 4s). */
 const AUTO_CLOSE_MS = 5000;
+/** Reset only by a full page load (open, refresh, new tab). */
+let played = false;
 
 export default function IntroSplash() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(() => !played);
   const reduce = useReducedMotion();
 
   useEffect(() => {
     if (!open) return;
+    played = true;
     const enter = () => setOpen(false);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
