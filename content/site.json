@@ -170,7 +170,8 @@
           "enquiryType": "Media & Designs",
           "published": true
         }
-      ]
+      ],
+      "image": "/images/divisions/media-designs.svg"
     },
     {
       "id": "368edeaf-2791-4bd6-91bc-60cbace244b6",
@@ -372,7 +373,8 @@
           "enquiryType": "Other Enquiries",
           "published": true
         }
-      ]
+      ],
+      "image": "/images/divisions/technologies.svg"
     },
     {
       "id": "90b53afc-93a5-4c85-9134-68b8bb0da27d",
@@ -573,7 +575,8 @@
           "enquiryType": "Digital Marketing",
           "published": true
         }
-      ]
+      ],
+      "image": "/images/divisions/digital-marketing.svg"
     }
   ],
   "projects": [

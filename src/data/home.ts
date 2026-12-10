@@ -157,9 +157,9 @@ export const footer = {
     { label: "Internships", href: "/internships" },
   ],
   usefulLinks: [
-    { label: "AMDG Group – amdggroup.in", href: "https://amdggroup.in" },
-    { label: "HOMline DiGi Connect – homline.in", href: "https://homline.in" },
-    { label: "Ente Bank – entebank.amdggroup.in", href: "https://entebank.amdggroup.in" },
+    { label: "AMDG Group", href: "https://amdggroup.in" },
+    { label: "HOMline DiGi Connect", href: "https://homline.in" },
+    { label: "Ente Bank", href: "https://entebank.amdggroup.in" },
     // Link to be confirmed before publishing (per blueprint).
     { label: "Buy & Sell Portal – coming soon", href: "" },
   ],

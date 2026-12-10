@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="70%" cy="30%" r="90%"><stop offset="0" stop-color="#3a2414"/><stop offset=".55" stop-color="#1c1c1c"/><stop offset="1" stop-color="#121212"/></radialGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#f28c28"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <!-- circuit traces -->
+  <g fill="none" stroke="#f28c28" stroke-opacity=".35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 140h180l60 60h140"/><path d="M1200 660h-200l-60-60H820"/><path d="M0 640h120l50-50h90"/><path d="M1200 150h-150l-50 50h-80"/>
+  </g>
+  <g fill="#f28c28" fill-opacity=".7"><circle cx="380" cy="200" r="9"/><circle cx="820" cy="600" r="9"/><circle cx="260" cy="590" r="9"/><circle cx="920" cy="200" r="9"/></g>
+  <!-- browser window -->
+  <g transform="translate(300 190)">
+    <rect width="560" height="380" rx="26" fill="#262626" stroke="#ffffff" stroke-opacity=".18" stroke-width="3"/>
+    <path d="M0 26a26 26 0 0 1 26-26h508a26 26 0 0 1 26 26v40H0z" fill="#333333"/>
+    <circle cx="36" cy="33" r="9" fill="#f28c28"/><circle cx="66" cy="33" r="9" fill="#ffffff" fill-opacity=".5"/><circle cx="96" cy="33" r="9" fill="#ffffff" fill-opacity=".25"/>
+    <g fill="none" stroke="url(#o)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M190 160 L120 225 L190 290"/><path d="M370 160 L440 225 L370 290"/>
+    </g>
+    <path d="M310 140 L250 310" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <!-- phone -->
+  <g transform="translate(800 300)">
+    <rect width="170" height="320" rx="30" fill="#1f1f1f" stroke="url(#o)" stroke-width="8"/>
+    <rect x="62" y="18" width="46" height="8" rx="4" fill="#ffffff" fill-opacity=".3"/>
+    <rect x="24" y="60" width="122" height="60" rx="12" fill="#f28c28" fill-opacity=".85"/>
+    <rect x="24" y="138" width="122" height="14" rx="7" fill="#ffffff" fill-opacity=".5"/>
+    <rect x="24" y="166" width="90" height="14" rx="7" fill="#ffffff" fill-opacity=".3"/>
+    <rect x="24" y="210" width="56" height="56" rx="12" fill="#ffffff" fill-opacity=".15"/>
+    <rect x="90" y="210" width="56" height="56" rx="12" fill="#ffffff" fill-opacity=".15"/>
+  </g>
+  <!-- cloud -->
+  <path d="M220 560a60 60 0 0 1 8-119 80 80 0 0 1 152 18 52 52 0 0 1 4 101z" fill="#ffffff" fill-opacity=".08" stroke="#ffffff" stroke-opacity=".3" stroke-width="3"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="30%" r="90%"><stop offset="0" stop-color="#3a2414"/><stop offset=".55" stop-color="#1c1c1c"/><stop offset="1" stop-color="#121212"/></radialGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#f28c28"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="2">
+    <path d="M0 200h1200M0 400h1200M0 600h1200M300 0v800M600 0v800M900 0v800"/>
+  </g>
+  <!-- camera aperture -->
+  <g transform="translate(430 400)">
+    <circle r="190" fill="#262626" stroke="url(#o)" stroke-width="10"/>
+    <circle r="150" fill="#1a1a1a" stroke="#ffffff" stroke-opacity=".15" stroke-width="3"/>
+    <g fill="url(#o)" fill-opacity=".9">
+      <path d="M0-150 L60-40 L-20-60Z"/><path d="M130-75 L40 20 L30-60Z" opacity=".8"/>
+      <path d="M130 75 L20 60 L60-10Z" opacity=".65"/><path d="M0 150 L-60 40 L20 60Z" opacity=".8"/>
+      <path d="M-130 75 L-40-20 L-30 60Z" opacity=".65"/><path d="M-130-75 L-20-60 L-60 10Z" opacity=".9"/>
+    </g>
+    <circle r="42" fill="#111111" stroke="#ffffff" stroke-opacity=".25" stroke-width="3"/>
+    <circle cx="-14" cy="-14" r="10" fill="#ffffff" fill-opacity=".6"/>
+  </g>
+  <!-- pen tool bezier -->
+  <g transform="translate(760 250)" fill="none" stroke-linecap="round">
+    <path d="M0 220 C80 40 240 40 320 220" stroke="#ffffff" stroke-width="6"/>
+    <path d="M0 220 L80 60 M320 220 L240 60" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="8 10"/>
+    <rect x="-14" y="206" width="28" height="28" fill="#f28c28" stroke="none"/>
+    <rect x="306" y="206" width="28" height="28" fill="#f28c28" stroke="none"/>
+    <circle cx="80" cy="60" r="12" fill="#ffffff" stroke="none"/><circle cx="240" cy="60" r="12" fill="#ffffff" stroke="none"/>
+  </g>
+  <!-- swatches -->
+  <g transform="translate(780 520)">
+    <rect width="80" height="80" rx="18" fill="#f28c28"/>
+    <rect x="100" width="80" height="80" rx="18" fill="#ffffff"/>
+    <rect x="200" width="80" height="80" rx="18" fill="#3a3a3a" stroke="#ffffff" stroke-opacity=".2"/>
+  </g>
+  <!-- play badge -->
+  <g transform="translate(250 170)">
+    <circle r="54" fill="#f28c28"/><path d="M-16-26 L30 0 L-16 26Z" fill="#171717"/>
+  </g>
+</svg>
