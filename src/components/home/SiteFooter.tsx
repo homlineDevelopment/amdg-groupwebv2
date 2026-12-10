@@ -1,8 +1,9 @@
 /**
  * Footer from the Dec 10 blueprint: brand, Our Services, Useful Links,
  * Address, Registration, Follow Us and copyright. Server component.
- * On phones, Our Services, Useful Links, Address and Registration collapse
- * into tap-to-expand sections with an arrow (FooterSection).
+ * On phones, Our Services and Useful Links collapse into tap-to-expand
+ * sections (FooterSection); Contact Information, Address and Registration
+ * are always shown.
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -12,6 +13,21 @@ import { brand, footer } from "@/data/home";
 
 function Heading({ children }: { children: React.ReactNode }) {
   return <p className="text-sm font-bold tracking-[0.18em] text-white uppercase">{children}</p>;
+}
+
+const icons = {
+  web: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z",
+  mail: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",
+  phone:
+    "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z",
+};
+
+function ContactIcon({ path, className = "" }: { path: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={`h-5 w-5 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d={path} />
+    </svg>
+  );
 }
 
 export default function SiteFooter() {
@@ -101,25 +117,55 @@ export default function SiteFooter() {
           </FooterSection>
         </nav>
 
-        <div className="sm:space-y-8">
-          <FooterSection title="Address">
-            <address className="text-white/65 not-italic">
+        <div className="space-y-8 border-b border-white/10 py-6 sm:border-0 sm:py-0">
+          <div>
+            <p className="flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-white uppercase">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+              Contact Information
+            </p>
+            <ul className="mt-4 space-y-3 text-white/80">
+              <li className="flex items-center gap-3">
+                <ContactIcon path={icons.web} className="text-accent" />
+                <a href={footer.website.href} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-accent">
+                  {footer.website.label}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <ContactIcon path={icons.mail} className="text-sky-400" />
+                <a href={`mailto:${brand.email}`} className="break-all hover:text-accent">
+                  {brand.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <ContactIcon path={icons.phone} className="text-accent" />
+                <a href={`tel:${brand.phone.replace(/\s/g, "")}`} className="hover:text-accent">
+                  {brand.phone}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Address and Registration are always shown (never collapsed on phones). */}
+          <div className="max-sm:text-center">
+            <Heading>Address</Heading>
+            <address className="mt-4 text-white/65 not-italic">
               {footer.address.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </address>
-          </FooterSection>
-          <FooterSection title="Registration">
-            <p className="text-sm text-white/65">
+          </div>
+          <div className="max-sm:text-center">
+            <Heading>Registration</Heading>
+            <p className="mt-4 text-sm text-white/65">
               {footer.registration.map((line) => (
                 <span key={line} className="block">
                   {line}
                 </span>
               ))}
             </p>
-          </FooterSection>
+          </div>
         </div>
       </div>
       <div className="border-t border-white/10 px-4 py-5 text-sm text-white/50 sm:px-6">

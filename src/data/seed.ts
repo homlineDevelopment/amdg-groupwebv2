@@ -248,7 +248,7 @@ export const seedPopUp = {
 };
 
 export const seedSettings: SettingsDTO = {
-  email: "info@amdggroup.in",
+  email: "groupamdg.india@gmail.com",
   phone: "+91 85905 27277",
   address: "Kerala, India",
   facebookUrl: "",

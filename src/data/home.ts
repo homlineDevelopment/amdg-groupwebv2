@@ -10,7 +10,7 @@ export const brand = {
   poweredBy: "Powered By AMDG Group",
   footerTagline: "Creative. Technology. Growth.",
   logo: "/images/amdg-mark.webp",
-  email: "info@amdggroup.in",
+  email: "groupamdg.india@gmail.com",
   phone: "+91 85905 27277",
   /** WhatsApp number in international format, digits only. */
   whatsapp: "918590527277",
@@ -163,6 +163,7 @@ export const footer = {
     // Link to be confirmed before publishing (per blueprint).
     { label: "Buy & Sell Portal – coming soon", href: "" },
   ],
+  website: { label: "amdggroup.in", href: "https://amdggroup.in" },
   address: ["AMDG Headquarters", "Kuliramutty (PO), Koodaranji – 673604", "Calicut, Kerala, India"],
   registration: [
     "AMDG Media & Technologies",
