@@ -5,6 +5,7 @@
  * From the `sm` breakpoint up it is a plain, always-open column.
  */
 import { useId, useState, type ReactNode } from "react";
+import FooterHeading from "@/components/home/FooterHeading";
 
 export default function FooterSection({ title, children }: { title: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -19,10 +20,7 @@ export default function FooterSection({ title, children }: { title: string; chil
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between py-4 text-left sm:hidden"
       >
-        <span className="flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-accent uppercase">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-          {title}
-        </span>
+        <FooterHeading>{title}</FooterHeading>
         <span
           aria-hidden="true"
           className={`flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/80 transition-transform duration-300 ${open ? "rotate-180 border-accent text-accent" : ""}`}
@@ -33,10 +31,7 @@ export default function FooterSection({ title, children }: { title: string; chil
         </span>
       </button>
       {/* Larger screens: plain heading */}
-      <p className="hidden items-center gap-2 text-sm font-bold tracking-[0.18em] text-accent uppercase sm:flex">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-        {title}
-      </p>
+      <FooterHeading className="hidden sm:flex">{title}</FooterHeading>
 
       {/* grid-rows 0fr -> 1fr animates to the content's height; always open from sm up */}
       <div

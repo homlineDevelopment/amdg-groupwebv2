@@ -144,9 +144,4 @@ dialog::backdrop {
   .footer-badge-tick {
     stroke-dashoffset: 0;
   }
-  [data-appear] {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-  }
 }

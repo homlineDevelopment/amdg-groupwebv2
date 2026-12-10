@@ -14,6 +14,7 @@ import ServiceFlashCard from "@/components/home/ServiceFlashCard";
 import SocialIcon from "@/components/SocialIcon";
 import { about, brand, contact, internships, services } from "@/data/home";
 import { getPublicDivisions } from "@/lib/content";
+import { telHref } from "@/lib/format";
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="text-xs font-bold tracking-[0.28em] text-accent uppercase">{children}</p>;
@@ -152,7 +153,7 @@ export function HomeContact() {
             <div>
               <dt className="text-xs font-bold tracking-[0.2em] text-white/45 uppercase">Phone / WhatsApp</dt>
               <dd className="mt-1 flex flex-wrap items-center gap-3">
-                <a href={`tel:${brand.phone.replace(/\s/g, "")}`} className="text-lg hover:text-accent">
+                <a href={telHref(brand.phone)} className="text-lg hover:text-accent">
                   {brand.phone}
                 </a>
                 <a

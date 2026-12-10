@@ -95,49 +95,51 @@ const phraseVariants = {
 };
 const fadeVariants = { enter: { opacity: 0 }, center: { opacity: 1 }, exit: { opacity: 0 } };
 
+const COUNT = hero.phrases.length;
+const slideTo = (next: number, dir: 1 | -1, axis: Slide["axis"]): Slide => ({ index: (next + COUNT) % COUNT, dir, axis });
+
 export default function HomeHero() {
   const [slide, setSlide] = useState<Slide>({ index: 0, dir: 1, axis: "y" });
-  const [paused, setPaused] = useState(false);
   const drag = useRef<{ x: number; y: number } | null>(null);
+  const timer = useRef(0);
   const reduce = useReducedMotion();
-  const count = hero.phrases.length;
   const index = slide.index;
 
-  const goTo = useCallback(
-    (next: number, dir: 1 | -1, axis: Slide["axis"]) => setSlide({ index: (next + count) % count, dir, axis }),
-    [count],
-  );
+  // Auto-advance timer, kept in a ref so holding/releasing the pointer doesn't re-render.
+  const stopTimer = useCallback(() => window.clearTimeout(timer.current), []);
+  const startTimer = useCallback(() => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setSlide((s) => slideTo(s.index + 1, 1, "y")), INTERVAL_MS);
+  }, []);
 
-  // Auto-advance; restarts after every change, so a swipe or click gets a full interval.
+  // Restart after every change, so a swipe or click gets a full interval.
   useEffect(() => {
-    if (paused) return;
-    const t = window.setTimeout(() => goTo(index + 1, 1, "y"), INTERVAL_MS);
-    return () => window.clearTimeout(t);
-  }, [index, paused, goTo]);
+    startTimer();
+    return stopTimer;
+  }, [index, startTimer, stopTimer]);
 
   function onPointerDown(e: React.PointerEvent) {
     // Leave the buttons and links alone so their clicks still work.
     if ((e.target as HTMLElement).closest("a, button")) return;
     drag.current = { x: e.clientX, y: e.clientY };
-    setPaused(true);
+    stopTimer();
   }
 
   function onPointerUp(e: React.PointerEvent) {
     const start = drag.current;
     drag.current = null;
-    setPaused(false);
     if (!start) return;
     const dx = e.clientX - start.x;
     const dy = e.clientY - start.y;
-    if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy)) return;
-    // Swipe left = next phrase, swipe right = previous.
-    if (dx < 0) goTo(index + 1, 1, "x");
-    else goTo(index - 1, -1, "x");
+    // Not a swipe: just resume auto-play. Swipe left = next, right = previous.
+    if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy)) startTimer();
+    else setSlide(dx < 0 ? slideTo(index + 1, 1, "x") : slideTo(index - 1, -1, "x"));
   }
 
   function onPointerCancel() {
+    if (!drag.current) return;
     drag.current = null;
-    setPaused(false);
+    startTimer();
   }
 
   const phrase = hero.phrases[index];
@@ -145,6 +147,7 @@ export default function HomeHero() {
   return (
     <section
       id="top"
+      data-no-appear
       className="relative isolate touch-pan-y overflow-hidden bg-charcoal select-none"
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
@@ -221,7 +224,7 @@ export default function HomeHero() {
               type="button"
               aria-label={`Show ${p}`}
               aria-current={i === index ? "true" : undefined}
-              onClick={() => i !== index && goTo(i, i > index ? 1 : -1, "x")}
+              onClick={() => i !== index && setSlide(slideTo(i, i > index ? 1 : -1, "x"))}
               className="group flex h-8 items-center px-0.5"
             >
               <span

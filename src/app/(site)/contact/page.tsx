@@ -7,7 +7,9 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import WordReveal from "@/components/WordReveal";
 import ContactForm from "@/components/home/ContactForm";
+import LineIcon, { lineIcons } from "@/components/LineIcon";
 import SocialIcon from "@/components/SocialIcon";
+import { telHref } from "@/lib/format";
 import { contactPage as c } from "@/data/contactPage";
 import { brand, footer } from "@/data/home";
 
@@ -16,26 +18,17 @@ export const metadata: Metadata = {
   description: `Contact ${brand.name}: ${c.phones.join(", ")}, ${c.email}. ${c.address.join(", ")}.`,
 };
 
-const tel = (p: string) => `tel:${p.replace(/\s/g, "")}`;
 const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.mapQuery)}`;
 const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&output=embed`;
 
 function Icon({ path }: { path: string }) {
   return (
     <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d={path} />
-      </svg>
+      <LineIcon path={path} />
     </span>
   );
 }
 
-const icons = {
-  phone: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z",
-  chat: "M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z",
-  mail: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm18 2-10 7L2 6",
-  pin: "M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
-};
 
 export default function ContactPage() {
   const social = footer.social.filter((s) => s.href);
@@ -62,11 +55,11 @@ export default function ContactPage() {
           <li>
             <Reveal delay={0} className="h-full">
             <div className={card}>
-              <Icon path={icons.phone} />
+              <Icon path={lineIcons.phone} />
               <div>
                 <p className={label}>Phone</p>
                 {c.phones.map((p) => (
-                  <a key={p} href={tel(p)} className="mt-1 block text-lg font-semibold text-white hover:text-accent">
+                  <a key={p} href={telHref(p)} className="mt-1 block text-lg font-semibold text-white hover:text-accent">
                     {p}
                   </a>
                 ))}
@@ -98,7 +91,7 @@ export default function ContactPage() {
           <li>
             <Reveal delay={0.16} className="h-full">
             <div className={card}>
-              <Icon path={icons.mail} />
+              <Icon path={lineIcons.mail} />
               <div className="min-w-0">
                 <p className={label}>Email</p>
                 <a href={`mailto:${c.email}`} className="mt-1 block text-lg font-semibold break-words text-white hover:text-accent">
@@ -111,7 +104,7 @@ export default function ContactPage() {
           <li>
             <Reveal delay={0.24} className="h-full">
             <div className={card}>
-              <Icon path={icons.pin} />
+              <Icon path={lineIcons.pin} />
               <div>
                 <p className={label}>Headquarters</p>
                 <address className="mt-1 text-white/85 not-italic">
