@@ -161,7 +161,7 @@ export function HomeContact() {
                   rel="noopener noreferrer"
                   aria-label="Chat with us on WhatsApp (opens in a new tab)"
                   title="Chat on WhatsApp"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/50 px-3 py-1 text-sm font-semibold text-[#25D366] transition hover:bg-[#25D366] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-accent/50 px-3 py-1 text-sm font-semibold text-accent transition hover:bg-accent hover:text-charcoal"
                 >
                   <SocialIcon label="WhatsApp" className="h-4 w-4" />
                   WhatsApp
