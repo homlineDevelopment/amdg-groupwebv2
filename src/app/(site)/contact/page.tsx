@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import WordReveal from "@/components/WordReveal";
 import ContactForm from "@/components/home/ContactForm";
+import SocialIcon from "@/components/SocialIcon";
 import { contactPage as c } from "@/data/contactPage";
 import { brand, footer } from "@/data/home";
 
@@ -76,7 +77,9 @@ export default function ContactPage() {
           <li>
             <Reveal delay={0.08} className="h-full">
             <div className={card}>
-              <Icon path={icons.chat} />
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
+                <SocialIcon label="WhatsApp" />
+              </span>
               <div>
                 <p className={label}>WhatsApp</p>
                 <a

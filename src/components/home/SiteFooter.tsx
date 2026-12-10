@@ -7,6 +7,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import FooterSection from "@/components/home/FooterSection";
+import SocialIcon from "@/components/SocialIcon";
 import { brand, footer } from "@/data/home";
 
 function Heading({ children }: { children: React.ReactNode }) {
@@ -30,19 +31,40 @@ export default function SiteFooter() {
 
           <div className="mt-8">
             <Heading>Follow Us</Heading>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {social.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block rounded-full border border-white/15 px-4 py-1.5 text-sm text-white/75 transition hover:border-accent hover:text-accent"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {social.map((s) => {
+                const icon = <SocialIcon label={s.label} />;
+                const isWhatsApp = s.label.toLowerCase() === "whatsapp";
+                return (
+                  <li key={s.label}>
+                    {icon ? (
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${isWhatsApp ? "Chat with us on WhatsApp" : s.label} (opens in a new tab)`}
+                        title={isWhatsApp ? "Chat on WhatsApp" : s.label}
+                        className={`flex h-11 w-11 items-center justify-center rounded-full border transition hover:scale-110 ${
+                          isWhatsApp
+                            ? "border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366] hover:text-white"
+                            : "border-white/15 text-white/75 hover:border-accent hover:text-accent"
+                        }`}
+                      >
+                        {icon}
+                      </a>
+                    ) : (
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block rounded-full border border-white/15 px-4 py-1.5 text-sm text-white/75 transition hover:border-accent hover:text-accent"
+                      >
+                        {s.label}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </div>

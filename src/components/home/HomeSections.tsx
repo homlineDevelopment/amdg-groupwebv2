@@ -11,6 +11,7 @@ import BenefitFlashCard from "@/components/home/BenefitFlashCard";
 import ExpandableContactForm from "@/components/home/ExpandableContactForm";
 import FlashRail from "@/components/home/FlashRail";
 import ServiceFlashCard from "@/components/home/ServiceFlashCard";
+import SocialIcon from "@/components/SocialIcon";
 import { about, brand, contact, internships, services } from "@/data/home";
 import { getPublicDivisions } from "@/lib/content";
 
@@ -150,9 +151,20 @@ export function HomeContact() {
             </div>
             <div>
               <dt className="text-xs font-bold tracking-[0.2em] text-white/45 uppercase">Phone / WhatsApp</dt>
-              <dd className="mt-1">
+              <dd className="mt-1 flex flex-wrap items-center gap-3">
                 <a href={`tel:${brand.phone.replace(/\s/g, "")}`} className="text-lg hover:text-accent">
                   {brand.phone}
+                </a>
+                <a
+                  href={`https://wa.me/${brand.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with us on WhatsApp (opens in a new tab)"
+                  title="Chat on WhatsApp"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/50 px-3 py-1 text-sm font-semibold text-[#25D366] transition hover:bg-[#25D366] hover:text-white"
+                >
+                  <SocialIcon label="WhatsApp" className="h-4 w-4" />
+                  WhatsApp
                 </a>
               </dd>
             </div>
