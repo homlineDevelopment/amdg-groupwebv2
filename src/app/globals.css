@@ -69,6 +69,59 @@ body {
   filter: none;
 }
 
+/* Footer Address card: the pin lifts, drops onto the spot and bounces; a ripple spreads where it lands. */
+.footer-pin {
+  transform-origin: 50% 100%;
+  animation: footer-pin-drop 2.6s cubic-bezier(0.3, 0, 0.3, 1) infinite;
+}
+.footer-pin-ripple {
+  opacity: 0;
+  animation: footer-pin-ripple 2.6s ease-out infinite;
+}
+@keyframes footer-pin-drop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(-7px) scale(0.95, 1.05); }
+  45% { transform: translateY(0) scale(1.1, 0.88); }
+  55% { transform: translateY(-2.5px) scale(0.98, 1.02); }
+  65% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes footer-pin-ripple {
+  0%, 42% { opacity: 0; scale: 0.3; }
+  47% { opacity: 0.9; scale: 0.5; }
+  90%, 100% { opacity: 0; scale: 2.2; }
+}
+
+/* Footer Registration card: the medal swings on its ribbon and the tick draws itself in. */
+.footer-badge {
+  transform-origin: 50% 0%;
+  animation: footer-badge-swing 3.2s ease-in-out infinite;
+}
+.footer-badge-tick {
+  stroke-dasharray: 1;
+  animation: footer-badge-tick 3.2s ease-out infinite;
+}
+@keyframes footer-badge-swing {
+  0%, 55%, 100% { rotate: 0deg; }
+  63% { rotate: -14deg; }
+  72% { rotate: 10deg; }
+  80% { rotate: -6deg; }
+  88% { rotate: 3deg; }
+}
+@keyframes footer-badge-tick {
+  0%, 10% { stroke-dashoffset: 1; }
+  35%, 92% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 1; }
+}
+/* Hover: play faster so the card feels alive under the pointer. */
+.group:hover .footer-pin,
+.group:hover .footer-pin-ripple {
+  animation-duration: 1.4s;
+}
+.group:hover .footer-badge,
+.group:hover .footer-badge-tick {
+  animation-duration: 1.8s;
+}
+
 dialog::backdrop {
   background: rgb(0 0 0 / 0.7);
   backdrop-filter: blur(4px);
@@ -81,6 +134,15 @@ dialog::backdrop {
   .hero-parallax {
     transform: none;
     opacity: 1;
+  }
+  .footer-pin,
+  .footer-pin-ripple,
+  .footer-badge,
+  .footer-badge-tick {
+    animation: none;
+  }
+  .footer-badge-tick {
+    stroke-dashoffset: 0;
   }
   [data-appear] {
     opacity: 1 !important;

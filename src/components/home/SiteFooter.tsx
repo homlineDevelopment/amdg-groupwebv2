@@ -32,8 +32,6 @@ function Heading({ children, center = false }: { children: React.ReactNode; cent
 const icons = {
   web: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z",
   mail: "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",
-  pin: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
-  badge: "M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM8.2 13.9 7 23l5-3 5 3-1.2-9.1M9 8l2 2 4-4",
   phone:
     "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z",
 };
@@ -46,12 +44,49 @@ function ContactIcon({ path, className = "" }: { path: string; className?: strin
   );
 }
 
-/** Bordered card with an orange icon badge; stacked and centred on phones. */
-function InfoCard({ icon, title, children }: { icon: string; title: string; children: React.ReactNode }) {
+const svgProps = {
+  viewBox: "0 0 24 24",
+  "aria-hidden": true,
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+/** Map pin that drops onto the spot, with a ripple where it lands (CSS in globals.css). */
+function AnimatedPin() {
   return (
-    <div className="flex gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-accent/40 max-sm:flex-col max-sm:items-center max-sm:text-center sm:p-7">
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent ring-1 ring-accent/30">
-        <ContactIcon path={icon} className="h-6 w-6" />
+    <>
+      <span aria-hidden="true" className="footer-pin-ripple absolute bottom-2 left-1/2 h-2 w-6 -translate-x-1/2 rounded-[50%] border border-accent" />
+      <svg {...svgProps} className="footer-pin relative h-6 w-6">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+    </>
+  );
+}
+
+/** Medal that swings on its ribbon while the tick draws itself in. */
+function AnimatedBadge() {
+  return (
+    <svg {...svgProps} className="footer-badge h-6 w-6">
+      <path d="M8.2 13.9 7 23l5-3 5 3-1.2-9.1" />
+      <circle cx="12" cy="8" r="7" />
+      <path d="M9 8l2 2 4-4" pathLength={1} className="footer-badge-tick" />
+    </svg>
+  );
+}
+
+const cardIcons = { pin: AnimatedPin, badge: AnimatedBadge };
+
+/** Bordered card with an animated orange icon; stacked and centred on phones. */
+function InfoCard({ icon, title, children }: { icon: keyof typeof cardIcons; title: string; children: React.ReactNode }) {
+  const Icon = cardIcons[icon];
+  return (
+    <div className="group flex gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-accent/40 max-sm:flex-col max-sm:items-center max-sm:text-center sm:p-7">
+      <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-accent/10 text-accent ring-1 ring-accent/30">
+        <Icon />
       </span>
       <div>
         <Heading center>{title}</Heading>
@@ -177,7 +212,7 @@ export default function SiteFooter() {
 
       {/* Address and Registration: a row of two cards under the columns (always shown). */}
       <div className="mx-auto grid max-w-7xl gap-4 px-4 pb-12 sm:grid-cols-2 sm:gap-6 sm:px-6 sm:pb-16">
-        <InfoCard icon={icons.pin} title="Address">
+        <InfoCard icon="pin" title="Address">
           <address className="text-white/70 not-italic">
             {footer.address.map((line) => (
               <span key={line} className="block">
@@ -186,7 +221,7 @@ export default function SiteFooter() {
             ))}
           </address>
         </InfoCard>
-        <InfoCard icon={icons.badge} title="Registration">
+        <InfoCard icon="badge" title="Registration">
           <p className="text-white/70">
             {footer.registration.map((line) => (
               <span key={line} className="block">
