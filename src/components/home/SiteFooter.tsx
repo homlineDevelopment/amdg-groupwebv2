@@ -1,8 +1,8 @@
 /**
  * Footer from the Dec 10 blueprint: brand, Our Services, Useful Links,
  * Address, Registration, Follow Us and copyright. Server component.
- * Every section is always open, and each has its own colour (heading, dot
- * and link hover) so the sections are easy to tell apart.
+ * Every section is always open. Headings use the theme orange; each section
+ * keeps its own colour (dot, bullets, icons, link hover) to tell them apart.
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -22,7 +22,7 @@ type Tone = (typeof tone)[keyof typeof tone];
 
 function Heading({ children, color, center = false }: { children: React.ReactNode; color: Tone; center?: boolean }) {
   return (
-    <p className={`flex items-center gap-2 text-sm font-bold tracking-[0.18em] uppercase ${color.text} ${center ? "max-sm:justify-center" : ""}`}>
+    <p className={`flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-accent uppercase ${center ? "max-sm:justify-center" : ""}`}>
       <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${color.dot}`} />
       {children}
     </p>
