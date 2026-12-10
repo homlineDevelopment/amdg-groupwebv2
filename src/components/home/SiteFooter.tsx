@@ -235,10 +235,10 @@ export default function SiteFooter() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <p>{footer.copyright}</p>
           <p className="flex gap-5">
-            <Link href="/privacy" className="hover:text-white">
+            <Link href="/privacy" className="transition hover:text-accent">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-white">
+            <Link href="/terms" className="transition hover:text-accent">
               Terms &amp; Conditions
             </Link>
           </p>
