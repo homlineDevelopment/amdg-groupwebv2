@@ -15,8 +15,8 @@ import { brand, footer } from "@/data/home";
 
 /** Per-section link hover colours; full class names so Tailwind picks them up. */
 const hover = {
-  services: "hover:text-amber-300",
-  links: "hover:text-sky-300",
+  services: "hover:text-accent",
+  links: "hover:text-accent",
   contact: "hover:text-accent",
 };
 
