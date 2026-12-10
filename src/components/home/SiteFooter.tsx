@@ -188,19 +188,19 @@ export default function SiteFooter() {
             <Heading>Contact Information</Heading>
             <ul className="mt-4 space-y-3 text-white/80">
               <li className="flex items-center gap-3">
-                <ContactIcon path={icons.web} className="text-emerald-400" />
+                <ContactIcon path={icons.web} className="text-accent" />
                 <a href={footer.website.href} target="_blank" rel="noopener noreferrer" className={`font-semibold transition ${hover.contact}`}>
                   {footer.website.label}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <ContactIcon path={icons.mail} className="text-emerald-400" />
+                <ContactIcon path={icons.mail} className="text-accent" />
                 <a href={`mailto:${brand.email}`} className={`break-all transition ${hover.contact}`}>
                   {brand.email}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <ContactIcon path={icons.phone} className="text-emerald-400" />
+                <ContactIcon path={icons.phone} className="text-accent" />
                 <a href={`tel:${brand.phone.replace(/\s/g, "")}`} className={`transition ${hover.contact}`}>
                   {brand.phone}
                 </a>
