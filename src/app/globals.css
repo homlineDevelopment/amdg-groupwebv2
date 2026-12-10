@@ -43,13 +43,6 @@ body {
   pointer-events: none;
 }
 
-/* Hero content drifts slower than the page and fades out as you scroll away. */
-.hero-parallax {
-  will-change: transform, opacity;
-  transform: translate3d(0, calc(var(--scroll-y, 0) * 0.25px), 0);
-  opacity: max(0, calc(1 - var(--scroll-y, 0) / 650));
-}
-
 /* Text appear transition (driven by TextAppear): fade up out of a soft blur. */
 [data-appear] {
   transition:
@@ -130,10 +123,6 @@ dialog::backdrop {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .hero-parallax {
-    transform: none;
-    opacity: 1;
   }
   .footer-pin,
   .footer-pin-ripple,

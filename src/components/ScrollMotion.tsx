@@ -1,7 +1,7 @@
 "use client";
 /**
- * Keeps --scroll-y and --scroll-progress CSS variables in sync with the page
- * (read by the hero parallax and the top progress bar) and renders the bar.
+ * Keeps the --scroll-progress CSS variable in sync with the page and renders
+ * the top progress bar that reads it.
  */
 import { useEffect } from "react";
 
@@ -13,7 +13,6 @@ export default function ScrollMotion() {
       frame = 0;
       const y = window.scrollY;
       const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty("--scroll-y", String(y));
       root.style.setProperty("--scroll-progress", String(max > 0 ? Math.min(1, y / max) : 0));
     };
     const onScroll = () => {
