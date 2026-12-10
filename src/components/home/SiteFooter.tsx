@@ -17,7 +17,7 @@ import { brand, footer } from "@/data/home";
 const hover = {
   services: "hover:text-amber-300",
   links: "hover:text-sky-300",
-  contact: "hover:text-emerald-300",
+  contact: "hover:text-accent",
 };
 
 function Heading({ children, center = false }: { children: React.ReactNode; center?: boolean }) {
