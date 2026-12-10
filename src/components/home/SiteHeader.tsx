@@ -31,7 +31,7 @@ export default function SiteHeader() {
             <li key={l.label} className="group relative">
               <Link
                 href={l.href}
-                className="flex items-center gap-1 py-2 text-sm font-medium text-white/80 transition hover:text-white"
+                className="flex items-center gap-1 py-2 text-sm font-medium text-white/80 transition hover:text-accent"
                 aria-haspopup={l.children ? "true" : undefined}
               >
                 {l.label}
@@ -84,7 +84,7 @@ export default function SiteHeader() {
               <Link
                 href={l.href}
                 onClick={close}
-                className="block rounded-md px-3 py-2 font-medium text-white/85 hover:bg-white/5 hover:text-white"
+                className="block rounded-md px-3 py-2 font-medium text-white/85 transition hover:bg-white/5 hover:text-accent"
               >
                 {l.label}
               </Link>
