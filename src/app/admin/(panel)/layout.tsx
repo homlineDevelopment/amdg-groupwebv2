@@ -10,7 +10,7 @@ import { MobileNav, SideNav, type NavItem } from "@/components/admin/AdminNav";
 import { brand } from "@/data/home";
 import { publishNote } from "@/lib/admin-data";
 import { requireAdmin } from "@/lib/auth";
-import { githubMode } from "@/lib/store";
+import { blobMode, githubMode } from "@/lib/store";
 
 export const instant = false;
 
@@ -97,7 +97,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
             </form>
           </div>
         </header>
-        <p className={`border-b px-4 py-2 text-xs sm:px-8 ${githubMode ? "border-white/10 bg-white/[0.03] text-white/60" : "border-accent/30 bg-accent/10 text-orange-100"}`}>{publishNote}</p>
+        <p className={`border-b px-4 py-2 text-xs sm:px-8 ${githubMode || blobMode ? "border-white/10 bg-white/[0.03] text-white/60" : "border-accent/30 bg-accent/10 text-orange-100"}`}>{publishNote}</p>
         <main className="px-4 py-8 sm:px-8">{children}</main>
       </div>
     </div>

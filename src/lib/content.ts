@@ -1,10 +1,11 @@
 /**
  * Site content from content/site.json (edited in /admin).
  *
- * Public pages read the file bundled with this deployment, cached with
- * "use cache" + CONTENT_TAG. Saving in the admin panel commits the file to
- * GitHub (Vercel then redeploys with it) or, locally, writes it to disk and
- * refreshes the cache so the change shows immediately.
+ * Public pages read it cached with "use cache" + CONTENT_TAG, from Vercel Blob
+ * when a Blob store is connected, otherwise from the file bundled with this
+ * deployment. Saving in the admin panel writes Blob (or commits to GitHub, or
+ * writes the local file) and refreshes the cache, so Blob and local changes
+ * show immediately; GitHub changes show after Vercel's rebuild.
  * Only published divisions, services, projects and courses are public.
  */
 import "server-only";
@@ -16,6 +17,7 @@ import type { Division as DivisionContent } from "@/data/divisions";
 import type { Department } from "@/data/internships";
 import type { Work, WorkDivision } from "@/data/works";
 import type { SiteContent } from "@/lib/site-content";
+import { blobMode, readJson } from "@/lib/store";
 
 export const CONTENT_TAG = "site-content";
 export const CONTENT_FILE = "content/site.json";
@@ -30,6 +32,7 @@ const contentPath = path.join(process.cwd(), "content", "site.json");
  * (admin save, hand edit, git pull) shows up straight away.
  */
 async function readBundledContent(): Promise<SiteContent> {
+  if (blobMode) return readBlobContent();
   let version = 0;
   try {
     version = statSync(contentPath).mtimeMs;
@@ -46,6 +49,32 @@ async function readContentVersion(version: number): Promise<SiteContent> {
   if (!version) return emptyContent;
   const text = await readFile(contentPath, "utf8");
   return { ...emptyContent, ...(JSON.parse(text) as Partial<SiteContent>) };
+}
+
+/**
+ * Content saved in Vercel Blob (falls back to the bundled file until the first
+ * save). Cached until an admin save refreshes CONTENT_TAG; if Blob can't be
+ * reached, the bundled copy is served and retried after a few minutes.
+ */
+async function readBlobContent(): Promise<SiteContent> {
+  "use cache";
+  cacheTag(CONTENT_TAG);
+  let life: "max" | "minutes" = "max";
+  let content: SiteContent;
+  try {
+    content = { ...emptyContent, ...(await readJson<Partial<SiteContent>>(CONTENT_FILE, {})).data };
+  } catch (e) {
+    console.error("Couldn't read site content from Vercel Blob; serving the bundled copy.", e);
+    life = "minutes";
+    try {
+      content = { ...emptyContent, ...(JSON.parse(await readFile(contentPath, "utf8")) as Partial<SiteContent>) };
+    } catch {
+      content = emptyContent;
+    }
+  }
+  if (life === "max") cacheLife("max");
+  else cacheLife("minutes");
+  return content;
 }
 
 export interface PublicDivision extends DivisionContent {

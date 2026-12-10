@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState, PageHeader, btn, formatDate } from "@/components/admin/ui";
 import { requireAdmin } from "@/lib/auth";
-import { githubMode, readHistory } from "@/lib/store";
+import { blobMode, githubMode, readHistory } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Activity log" };
 
@@ -24,7 +24,13 @@ export default async function ActivityPage({ searchParams }: PageProps<"/admin/a
     <>
       <PageHeader
         title="Activity log"
-        description={githubMode ? "Every change saved from the admin panel (from the GitHub history), newest first." : "Sign-ins and changes made in the admin panel on this computer, newest first."}
+        description={
+          githubMode
+            ? "Every change saved from the admin panel (from the GitHub history), newest first."
+            : blobMode
+              ? "Sign-ins and changes made in the admin panel, newest first (last 500)."
+              : "Sign-ins and changes made in the admin panel on this computer, newest first."
+        }
       />
       {rows.length === 0 ? (
         <EmptyState>No activity yet.</EmptyState>

@@ -2,8 +2,9 @@
  * Admin authentication & authorization (server only), without a database.
  *
  * - Admin accounts live in an admin-users JSON file (passwords hashed with
- *   scrypt): content/admin-users.json in the GitHub repo (keep the repo
- *   private), or .data/admin-users.json when working locally.
+ *   scrypt): private/admin-users.json as a private Vercel Blob, or
+ *   content/admin-users.json in the GitHub repo (keep the repo private), or
+ *   .data/admin-users.json when working locally.
  * - First sign-in: with no accounts yet, ADMIN_EMAIL / ADMIN_PASSWORD (Vercel
  *   settings) create the first Super Admin. Locally a temporary admin is created
  *   and its password written to .data/initial-admin.txt.
@@ -22,11 +23,11 @@ import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { generatePassword, hashPassword } from "@/lib/password";
-import { githubMode, readJson, recordLocalActivity, writeJson } from "@/lib/store";
+import { blobMode, githubMode, readJson, recordLocalActivity, writeJson } from "@/lib/store";
 
 export const SESSION_COOKIE = "amdg_admin";
 const SESSION_MS = 3 * 24 * 60 * 60 * 1000;
-export const USERS_FILE = githubMode ? "content/admin-users.json" : ".data/admin-users.json";
+export const USERS_FILE = blobMode ? "private/admin-users.json" : githubMode ? "content/admin-users.json" : ".data/admin-users.json";
 
 export type Role = "SUPER_ADMIN" | "EDITOR";
 
@@ -78,7 +79,7 @@ export async function bootstrapFirstAdmin(): Promise<void> {
   if (envEmail && envPassword) {
     email = envEmail;
     password = envPassword;
-  } else if (!githubMode && !process.env.VERCEL) {
+  } else if (!githubMode && !blobMode && !process.env.VERCEL) {
     email = "admin@amdg.local";
     password = generatePassword();
     mkdirSync(path.join(process.cwd(), ".data"), { recursive: true });

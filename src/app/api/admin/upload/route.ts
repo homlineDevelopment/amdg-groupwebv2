@@ -1,8 +1,9 @@
 /**
  * Image uploads for the admin panel (signed-in, non-temporary-password admins only).
  * Checks the declared type, size and the file's real signature (magic bytes),
- * then saves it under a random name in public/uploads/ (GitHub commit, or the
- * local folder). Returns its public URL: /uploads/<name>.
+ * then saves it under a random name: a private Vercel Blob served at
+ * /media/<name>, or public/uploads/ (GitHub commit, or the local folder) served
+ * at /uploads/<name>. Returns that public URL.
  */
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
@@ -48,7 +49,7 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
   const name = `${randomUUID()}.${EXT[file.type]}`;
   try {
-    const url = await saveUpload(name, buf, `[admin] ${admin.name}: Uploaded image`);
+    const url = await saveUpload(name, buf, `[admin] ${admin.name}: Uploaded image`, file.type);
     await logActivity(admin, "Uploaded image", file.name.slice(0, 120));
     return NextResponse.json({ url });
   } catch (e) {

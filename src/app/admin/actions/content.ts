@@ -55,7 +55,7 @@ function mediaUrls(fd: FormData, key: string): string[] | null {
     const raw = JSON.parse(fdString(fd, key, 20000) || "[]");
     if (!Array.isArray(raw)) return null;
     const list = raw.filter((u): u is string => typeof u === "string").slice(0, 20);
-    return list.every((u) => /^\/uploads\/[\w.-]+$/.test(u) || /^\/(works|images)\/[\w./-]+$/.test(u) || isHttpUrl(u)) ? list : null;
+    return list.every((u) => /^\/(uploads|media)\/[\w.-]+$/.test(u) || /^\/(works|images)\/[\w./-]+$/.test(u) || isHttpUrl(u)) ? list : null;
   } catch {
     return null;
   }
