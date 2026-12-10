@@ -28,6 +28,8 @@ export interface DivisionItem {
   /** Division page intro paragraphs. */
   intro: string[];
   closing: string;
+  /** Division image (homepage flashcard and division page). Optional; older content has none. */
+  image?: string;
   published: boolean;
   services: ServiceItem[];
 }

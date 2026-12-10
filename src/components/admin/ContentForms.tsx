@@ -34,6 +34,12 @@ export function DivisionForm({ division }: { division?: DivisionItem }) {
         <TextArea name="pillars" label="Focus words" defaultValue={division?.pillars.join("\n")} rows={4} hint="One per line, e.g. Creative / Media / Design / Production." />
         <Field name="tagline" label="Tagline" defaultValue={division?.tagline} />
         <TextArea name="summary" label="Flashcard text (homepage)" defaultValue={division?.summary} rows={3} />
+        <MediaInput
+          name="image"
+          label="Division image (optional)"
+          initial={division?.image ? [division.image] : []}
+          hint="Shown at the top of the homepage flashcard and beside the heading on the division page. JPG, PNG, WebP, AVIF or GIF, up to 4 MB."
+        />
       </Section>
       <Section title="Division page">
         <TextArea name="intro" label="Introduction" defaultValue={division?.intro.join("\n\n")} rows={6} hint="Separate paragraphs with a blank line." />

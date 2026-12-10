@@ -12,7 +12,8 @@ import { useState } from "react";
 import ModalButton from "@/components/ModalButton";
 import type { services } from "@/data/home";
 
-type Service = (typeof services)[number];
+/** `image` is the optional division image uploaded in the admin panel. */
+type Service = (typeof services)[number] & { image?: string };
 
 export default function ServiceFlashCard({ service: s, index }: { service: Service; index: number }) {
   const [flipped, setFlipped] = useState(false);
@@ -53,9 +54,14 @@ export default function ServiceFlashCard({ service: s, index }: { service: Servi
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_0%,rgba(242,140,40,0.25),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
+          {s.image && (
+            // Optional division image uploaded in the admin panel
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={s.image} alt="" draggable={false} className="relative -mx-7 -mt-7 mb-5 h-36 w-[calc(100%+3.5rem)] max-w-none object-cover" />
+          )}
           <h3 className="text-2xl font-extrabold tracking-wide">{s.name}</h3>
           <p className="mt-2 text-xs font-semibold tracking-[0.12em] text-white/55 uppercase">{s.pillars.join(" • ")}</p>
-          <p className="mt-5 flex-1 text-lg leading-relaxed text-white/75">{s.description}</p>
+          <p className={`mt-5 flex-1 text-lg leading-relaxed text-white/75 ${s.image ? "line-clamp-3" : ""}`}>{s.description}</p>
           <div className="relative mt-6 flex items-center justify-between">
             <Link
               href={`/services/${s.slug}`}

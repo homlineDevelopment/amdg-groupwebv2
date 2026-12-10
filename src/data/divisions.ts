@@ -27,6 +27,8 @@ export interface Division {
   tagline: string;
   intro: string[];
   closing?: string;
+  /** Image URL (uploaded in the admin panel). */
+  image?: string;
   services: DivisionService[];
 }
 

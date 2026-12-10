@@ -25,18 +25,29 @@ export default async function DivisionPage({ division: d }: { division: Division
           <Link href="/#services" className="text-sm text-white/60 hover:text-white">
             ← All services
           </Link>
-          <Reveal>
-            <p className="mt-8 text-xs font-bold tracking-[0.22em] text-accent uppercase sm:text-sm">{d.pillars.join(" • ")}</p>
-            <WordReveal as="h1" className="mt-4 text-4xl leading-tight font-extrabold text-white sm:text-6xl" text={d.name} />
-            <p className="mt-5 max-w-3xl text-xl leading-relaxed font-semibold text-white/85 sm:text-2xl">{d.tagline}</p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-white/70">
-              {d.intro.map((p) => (
-                <ScrollText key={p.slice(0, 24)} text={p} />
-              ))}
+          <div className={d.image ? "grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]" : undefined}>
+            <div>
+              <Reveal>
+                <p className="mt-8 text-xs font-bold tracking-[0.22em] text-accent uppercase sm:text-sm">{d.pillars.join(" • ")}</p>
+                <WordReveal as="h1" className="mt-4 text-4xl leading-tight font-extrabold text-white sm:text-6xl" text={d.name} />
+                <p className="mt-5 max-w-3xl text-xl leading-relaxed font-semibold text-white/85 sm:text-2xl">{d.tagline}</p>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <div className="mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-white/70">
+                  {d.intro.map((p) => (
+                    <ScrollText key={p.slice(0, 24)} text={p} />
+                  ))}
+                </div>
+              </Reveal>
             </div>
-          </Reveal>
+            {d.image && (
+              <Reveal variant="right" delay={0.15}>
+                {/* Division image uploaded in the admin panel */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={d.image} alt={d.name} className="aspect-[4/3] w-full rounded-3xl border border-white/10 object-cover shadow-2xl shadow-black/40" />
+              </Reveal>
+            )}
+          </div>
         </div>
       </header>
 

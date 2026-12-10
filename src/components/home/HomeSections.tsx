@@ -69,6 +69,7 @@ export async function HomeServices() {
     pillars: d.pillars,
     description: d.summary,
     offerings: d.services.map((s) => s.name),
+    image: d.image,
   }));
   return (
     <section id="services" className="bg-[#1c1c1c] py-24 sm:py-28">

@@ -68,6 +68,7 @@ export async function getPublicDivisions(): Promise<PublicDivision[]> {
       tagline: d.tagline,
       intro: d.intro,
       closing: d.closing || undefined,
+      image: d.image || undefined,
       services: d.services
         .filter((s) => s.published)
         .map((s) => ({
