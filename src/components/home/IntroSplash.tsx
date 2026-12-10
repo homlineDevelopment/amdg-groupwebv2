@@ -3,42 +3,25 @@
  * Opening screen: the AMDG logo draws itself, then "AMDG Media &
  * Technologies / Creating Creativity / Powered By AMDG Group" appear. There is
  * no button: it closes by itself after ~5s, or at once on any click, tap or
- * key press. Shown once per browser session;
- * the site behind it is already rendered, so search engines see the full page.
+ * key press. Plays on every visit to the home page (each load, refresh or
+ * navigation back to it); the site behind it is already rendered, so search
+ * engines see the full page.
  */
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import AnimatedLogo from "@/components/home/AnimatedLogo";
 import { brand } from "@/data/home";
 
-const KEY = "amdg-intro-seen";
 /** The intro closes by itself after this long (logo draw + text ≈ 4s). */
 const AUTO_CLOSE_MS = 5000;
-const noop = () => () => {};
-const readSeen = () => {
-  try {
-    return sessionStorage.getItem(KEY) === "1";
-  } catch {
-    return false;
-  }
-};
 
 export default function IntroSplash() {
-  const seen = useSyncExternalStore(noop, readSeen, () => false);
-  const [entered, setEntered] = useState(false);
+  const [open, setOpen] = useState(true);
   const reduce = useReducedMotion();
-  const open = !seen && !entered;
 
   useEffect(() => {
     if (!open) return;
-    const enter = () => {
-      try {
-        sessionStorage.setItem(KEY, "1");
-      } catch {
-        /* storage blocked: intro simply shows again next visit */
-      }
-      setEntered(true);
-    };
+    const enter = () => setOpen(false);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     // Closes by itself after the animation, or earlier on any click, tap or key.
