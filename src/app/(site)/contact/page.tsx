@@ -77,7 +77,7 @@ export default function ContactPage() {
           <li>
             <Reveal delay={0.08} className="h-full">
             <div className={card}>
-              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366]">
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
                 <SocialIcon label="WhatsApp" />
               </span>
               <div>
