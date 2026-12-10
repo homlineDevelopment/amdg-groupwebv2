@@ -1,18 +1,32 @@
 /**
  * Footer from the Dec 10 blueprint: brand, Our Services, Useful Links,
  * Address, Registration, Follow Us and copyright. Server component.
- * On phones, Our Services and Useful Links collapse into tap-to-expand
- * sections (FooterSection); Contact Information, Address and Registration
- * are always shown.
+ * Every section is always open, and each has its own colour (heading, dot
+ * and link hover) so the sections are easy to tell apart.
  */
 import Image from "next/image";
 import Link from "next/link";
-import FooterSection from "@/components/home/FooterSection";
 import SocialIcon from "@/components/SocialIcon";
 import { brand, footer } from "@/data/home";
 
-function Heading({ children }: { children: React.ReactNode }) {
-  return <p className="text-sm font-bold tracking-[0.18em] text-white uppercase">{children}</p>;
+/** Per-section colours; full class names so Tailwind picks them up. */
+const tone = {
+  services: { text: "text-amber-400", dot: "bg-amber-400", hover: "hover:text-amber-300", bullet: "marker:text-amber-400" },
+  links: { text: "text-sky-400", dot: "bg-sky-400", hover: "hover:text-sky-300", bullet: "marker:text-sky-400" },
+  contact: { text: "text-emerald-400", dot: "bg-emerald-400", hover: "hover:text-emerald-300", bullet: "" },
+  address: { text: "text-rose-400", dot: "bg-rose-400", hover: "", bullet: "" },
+  registration: { text: "text-violet-400", dot: "bg-violet-400", hover: "", bullet: "" },
+  follow: { text: "text-accent", dot: "bg-accent", hover: "", bullet: "" },
+};
+type Tone = (typeof tone)[keyof typeof tone];
+
+function Heading({ children, color, center = false }: { children: React.ReactNode; color: Tone; center?: boolean }) {
+  return (
+    <p className={`flex items-center gap-2 text-sm font-bold tracking-[0.18em] uppercase ${color.text} ${center ? "max-sm:justify-center" : ""}`}>
+      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${color.dot}`} />
+      {children}
+    </p>
+  );
 }
 
 const icons = {
@@ -46,7 +60,7 @@ export default function SiteFooter() {
           <p className="mt-4 text-white/65">{brand.footerTagline}</p>
 
           <div className="mt-8">
-            <Heading>Follow Us</Heading>
+            <Heading color={tone.follow}>Follow Us</Heading>
             <ul className="mt-4 flex flex-wrap gap-3">
               {social.map((s) => {
                 const icon = <SocialIcon label={s.label} />;
@@ -85,27 +99,26 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <nav aria-label="Our services">
-          <FooterSection title="Our Services">
-          <ul className="space-y-2.5 text-white/65">
+        <nav aria-label="Our services" className="border-b border-white/10 py-6 sm:border-0 sm:py-0">
+          <Heading color={tone.services}>Our Services</Heading>
+          <ul className={`mt-4 list-disc space-y-2.5 pl-5 text-white/70 ${tone.services.bullet}`}>
             {footer.services.map((l) => (
               <li key={l.label}>
-                <Link href={l.href} className="hover:text-accent">
+                <Link href={l.href} className={`transition ${tone.services.hover}`}>
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
-          </FooterSection>
         </nav>
 
-        <nav aria-label="Useful links">
-          <FooterSection title="Useful Links">
-          <ul className="space-y-2.5 text-white/65">
+        <nav aria-label="Useful links" className="border-b border-white/10 py-6 sm:border-0 sm:py-0">
+          <Heading color={tone.links}>Useful Links</Heading>
+          <ul className={`mt-4 list-disc space-y-2.5 pl-5 text-white/70 ${tone.links.bullet}`}>
             {footer.usefulLinks.map((l) => (
               <li key={l.label}>
                 {l.href ? (
-                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className={`transition ${tone.links.hover}`}>
                     {l.label}
                   </a>
                 ) : (
@@ -114,40 +127,35 @@ export default function SiteFooter() {
               </li>
             ))}
           </ul>
-          </FooterSection>
         </nav>
 
         <div className="space-y-8 border-b border-white/10 py-6 sm:border-0 sm:py-0">
           <div>
-            <p className="flex items-center gap-2 text-sm font-bold tracking-[0.18em] text-white uppercase">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Contact Information
-            </p>
+            <Heading color={tone.contact}>Contact Information</Heading>
             <ul className="mt-4 space-y-3 text-white/80">
               <li className="flex items-center gap-3">
-                <ContactIcon path={icons.web} className="text-accent" />
-                <a href={footer.website.href} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-accent">
+                <ContactIcon path={icons.web} className="text-emerald-400" />
+                <a href={footer.website.href} target="_blank" rel="noopener noreferrer" className={`font-semibold transition ${tone.contact.hover}`}>
                   {footer.website.label}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <ContactIcon path={icons.mail} className="text-sky-400" />
-                <a href={`mailto:${brand.email}`} className="break-all hover:text-accent">
+                <ContactIcon path={icons.mail} className="text-emerald-400" />
+                <a href={`mailto:${brand.email}`} className={`break-all transition ${tone.contact.hover}`}>
                   {brand.email}
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <ContactIcon path={icons.phone} className="text-accent" />
-                <a href={`tel:${brand.phone.replace(/\s/g, "")}`} className="hover:text-accent">
+                <ContactIcon path={icons.phone} className="text-emerald-400" />
+                <a href={`tel:${brand.phone.replace(/\s/g, "")}`} className={`transition ${tone.contact.hover}`}>
                   {brand.phone}
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Address and Registration are always shown (never collapsed on phones). */}
           <div className="max-sm:text-center">
-            <Heading>Address</Heading>
+            <Heading color={tone.address} center>Address</Heading>
             <address className="mt-4 text-white/65 not-italic">
               {footer.address.map((line) => (
                 <span key={line} className="block">
@@ -157,7 +165,7 @@ export default function SiteFooter() {
             </address>
           </div>
           <div className="max-sm:text-center">
-            <Heading>Registration</Heading>
+            <Heading color={tone.registration} center>Registration</Heading>
             <p className="mt-4 text-sm text-white/65">
               {footer.registration.map((line) => (
                 <span key={line} className="block">
