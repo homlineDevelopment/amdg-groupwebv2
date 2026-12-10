@@ -1,6 +1,6 @@
 "use client";
 /**
- * Internship benefit flashcard. Front: check icon and the benefit.
+ * Internship benefit flashcard. Front: the benefit.
  * Back: a short call to action with Apply Now. Tap/click flips it; the front
  * has the same looping light-sweep "flash" and gentle float as the service cards.
  */
@@ -49,11 +49,6 @@ export default function BenefitFlashCard({ benefit, index }: BenefitFlashCardPro
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_0%,rgba(242,140,40,0.25),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
-          <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent">
-            <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2">
-              <path d="M3 8.5l3 3 7-7" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
           <h3 className="mt-auto text-xl leading-snug font-bold text-white">{benefit}</h3>
           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-accent transition duration-300 group-hover:scale-x-100" />
         </article>

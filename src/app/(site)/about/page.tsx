@@ -23,16 +23,6 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="text-xs font-bold tracking-[0.28em] text-accent uppercase">{children}</p>;
 }
 
-function Check() {
-  return (
-    <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
-      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4">
-        <path d="M3 8.5l3 3 7-7" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
-  );
-}
-
 const outlineBtn =
   "inline-flex rounded-full border border-accent px-6 py-3 font-semibold text-accent transition hover:bg-accent hover:text-charcoal";
 
@@ -97,8 +87,7 @@ export default function AboutPage() {
               <h3 className="text-xl font-extrabold">{a.group.approachHeading}</h3>
               <ul className="mt-5 space-y-4">
                 {a.group.approach.map((item) => (
-                  <li key={item} className="flex gap-3 text-white/85">
-                    <Check />
+                  <li key={item} className="text-white/85">
                     {item}
                   </li>
                 ))}
@@ -138,9 +127,8 @@ export default function AboutPage() {
             {a.mission.items.map((m) => (
               <div
                 key={m}
-                className="group flex h-56 flex-col justify-between rounded-2xl border border-white/10 bg-card p-6 transition hover:border-accent/60"
+                className="group flex h-56 flex-col justify-end rounded-2xl border border-white/10 bg-card p-6 transition hover:border-accent/60"
               >
-                <Check />
                 <p className="text-lg leading-snug font-semibold text-white/90">{m}</p>
               </div>
             ))}
@@ -233,8 +221,7 @@ export default function AboutPage() {
             <p className="text-sm font-bold tracking-[0.2em] text-white/50 uppercase">{a.innovation.commitmentLabel}</p>
             <ul className="mt-5 space-y-4">
               {a.innovation.commitments.map((c) => (
-                <li key={c} className="flex gap-3 text-lg text-white/85">
-                  <Check />
+                <li key={c} className="text-lg text-white/85">
                   {c}
                 </li>
               ))}

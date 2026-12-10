@@ -61,12 +61,7 @@ export default async function InternshipsPage() {
           <Reveal delay={0.1}>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               {ip.benefits.map((b) => (
-                <li key={b} className="flex items-start gap-3 rounded-xl border border-white/10 bg-card p-5">
-                  <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
-                    <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2">
-                      <path d="M3 8.5l3 3 7-7" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
+                <li key={b} className="rounded-xl border border-white/10 bg-card p-5">
                   <span className="font-semibold text-white/90">{b}</span>
                 </li>
               ))}
