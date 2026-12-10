@@ -173,8 +173,8 @@ export const footer = {
   /** Fill in real profile URLs; entries with an empty href are hidden. */
   social: [
     { label: "Facebook", href: "" },
-    { label: "Instagram", href: "" },
-    { label: "LinkedIn", href: "" },
+    { label: "Instagram", href: "https://www.instagram.com/amdg_media.official/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/amdg-group-pvt-ltd/" },
     { label: "YouTube", href: "" },
     { label: "WhatsApp", href: "https://wa.me/918590527277" },
   ],
