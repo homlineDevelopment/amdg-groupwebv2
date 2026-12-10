@@ -1,0 +1,755 @@
+{
+  "divisions": [
+    {
+      "id": "bb906ee7-bcb2-42a1-b355-c8760c74cff9",
+      "slug": "media-designs",
+      "name": "AMDG MEDIA & DESIGNS",
+      "navLabel": "Media & Designs",
+      "pillars": [
+        "Creative",
+        "Media",
+        "Design",
+        "Production"
+      ],
+      "tagline": "Turning ideas into powerful visual identities and creative experiences.",
+      "summary": "Creative design, branding, photography, videography and digital content production for businesses and organizations.",
+      "intro": [
+        "AMDG MEDIA is the creative and media services division of AMDG Group, established to deliver professional creative solutions and help businesses build strong visual identities and meaningful digital communication.",
+        "We combine creative thinking, design expertise and modern media practices to develop engaging content and branding solutions."
+      ],
+      "closing": "Through AMDG MEDIA, we aim to support businesses, institutions, entrepreneurs and individuals in presenting their ideas professionally.",
+      "published": true,
+      "services": [
+        {
+          "id": "887538e7-d926-44f6-ae1c-d4636c6adc46",
+          "name": "Graphic Design & Brand Identity",
+          "summary": "A consistent look for your brand across print, digital and social media.",
+          "description": "",
+          "features": [
+            "Brand colours and typography",
+            "Brand guidelines",
+            "Social media and marketing creatives",
+            "Stationery and templates"
+          ],
+          "image": "",
+          "enquiryType": "Media & Designs",
+          "published": true
+        },
+        {
+          "id": "cfae7888-e0c1-4931-82fa-5c07e275f790",
+          "name": "Logo & Corporate Identity",
+          "summary": "A memorable logo and identity system that represents who you are.",
+          "description": "",
+          "features": [
+            "Logo concepts and refinement",
+            "Logo variations for every use",
+            "Business cards and letterheads",
+            "Final files in all formats"
+          ],
+          "image": "",
+          "enquiryType": "Media & Designs",
+          "published": true
+        },
+        {
+          "id": "cce2fa4e-14df-43ab-805c-e979bb9f231c",
+          "name": "Photography & Videography",
+          "summary": "Professional photos and video for products, people, places and events.",
+          "description": "",
+          "features": [
+            "Product and commercial shoots",
+            "Corporate and portrait photography",
+            "Event coverage",
+            "Promotional video shoots"
+          ],
+          "image": "",
+          "enquiryType": "Media & Designs",
+          "published": true
+        },
+        {
+          "id": "41902b70-e6ea-4392-ac39-74e613bcdfa9",
+          "name": "Video Editing & Animation",
+          "summary": "Polished edits and motion graphics that tell your story clearly.",
+          "description": "",
+          "features": [
+            "Promo and social media video edits",
+            "Motion graphics and titles",
+            "2D animation and explainers",
+            "Colour correction and sound"
+          ],
+          "image": "",
+          "enquiryType": "Media & Designs",
+          "published": true
+        },
+        {
+          "id": "c344a077-1e06-4cdd-b868-c09f416441e9",
+          "name": "Printing & Publishing",
+          "summary": "Print-ready design and production for everything you put on paper.",
+          "description": "",
+          "features": [
+            "Brochures, flyers and posters",
+            "Magazines and booklets",
+            "Banners and signage",
+            "Print coordination"
+          ],
+          "image": "",
+          "enquiryType": "Media & Designs",
+          "published": true
+        },
+        {
+          "id": "f2e07822-048c-4b35-b36b-8070eb12b453",
+          "name": "Creative Content Production",
+          "summary": "Content planned and produced to engage your audience on every channel.",
+          "description": "",
+          "features": [
+            "Content concepts and scripts",
+            "Social media content creation",
+            "Reels and short-form video",
+            "Copywriting"
+          ],
+          "image": "",
+          "enquiryType": "Media & Designs",
+          "published": true
+        },
+        {
+          "id": "18dd9a2b-ce24-4abc-8f44-7d423b2735ad",
+          "name": "Advertising Design",
+          "summary": "Eye-catching ad creatives for print, outdoor and digital campaigns.",
+          "description": "",
+          "features": [
+            "Print and newspaper ads",
+            "Hoardings and outdoor creatives",
+            "Digital and social ad designs",
+            "Campaign key visuals"
+          ],
+          "image": "",
+          "enquiryType": "Promotions & Advertising",
+          "published": true
+        },
+        {
+          "id": "5d83b607-38f9-4dda-b52f-dbaf7ed7e68c",
+          "name": "UI/UX & Web Interface Design",
+          "summary": "Clean, easy-to-use interfaces for websites and apps.",
+          "description": "",
+          "features": [
+            "User flows and wireframes",
+            "Website and app UI design",
+            "Clickable prototypes",
+            "Design handover to developers"
+          ],
+          "image": "",
+          "enquiryType": "Media & Designs",
+          "published": true
+        },
+        {
+          "id": "e8055c56-d55d-4cd0-a3f0-9f41bab63d12",
+          "name": "Corporate Profiles & Presentations",
+          "summary": "Professional company profiles and decks that make a strong impression.",
+          "description": "",
+          "features": [
+            "Company profile design",
+            "Pitch and business presentations",
+            "Annual reports",
+            "Proposal templates"
+          ],
+          "image": "",
+          "enquiryType": "Media & Designs",
+          "published": true
+        },
+        {
+          "id": "4a322aed-2172-4eb5-8948-bc931a748e67",
+          "name": "Event Branding & Creative Production",
+          "summary": "A complete visual identity and creative support for your event.",
+          "description": "",
+          "features": [
+            "Event theme and branding",
+            "Stage backdrops and banners",
+            "Invitations and passes",
+            "Event photo and video coverage"
+          ],
+          "image": "",
+          "enquiryType": "Media & Designs",
+          "published": true
+        }
+      ]
+    },
+    {
+      "id": "368edeaf-2791-4bd6-91bc-60cbace244b6",
+      "slug": "technologies",
+      "name": "AMDG TECHNOLOGIES",
+      "navLabel": "Technologies",
+      "pillars": [
+        "Technology",
+        "Software",
+        "Innovation",
+        "Development"
+      ],
+      "tagline": "Building digital solutions that empower businesses and transform possibilities.",
+      "summary": "Building websites, mobile applications, software, AI solutions and advanced digital systems.",
+      "intro": [
+        "AMDG TECHNOLOGIES is the technology-focused division of AMDG Group, dedicated to developing modern digital solutions, software systems and technology-driven services.",
+        "Our objective is to simplify business operations, improve digital accessibility and help organizations embrace technological advancement."
+      ],
+      "closing": "Technology should not just solve problems; it should create new possibilities.",
+      "published": true,
+      "services": [
+        {
+          "id": "3e4bdb76-c08a-412e-b060-0d7b08fcbd7e",
+          "name": "Website Design & Development",
+          "summary": "Fast, responsive websites that work on every phone, tablet and computer.",
+          "description": "",
+          "features": [
+            "Business and institutional websites",
+            "Responsive, mobile-first design",
+            "SEO-ready structure",
+            "Hosting, domain and updates"
+          ],
+          "image": "",
+          "enquiryType": "Web Development",
+          "published": true
+        },
+        {
+          "id": "fabdf0b3-44da-419e-bca4-08540e619c28",
+          "name": "Mobile App Development",
+          "summary": "Android and iOS apps built around your users and your business.",
+          "description": "",
+          "features": [
+            "Android and iOS apps",
+            "Cross-platform development",
+            "App store publishing",
+            "Maintenance and updates"
+          ],
+          "image": "",
+          "enquiryType": "App Development",
+          "published": true
+        },
+        {
+          "id": "5462dea5-cb32-4936-8d60-fee70d0e9166",
+          "name": "Custom Software Development",
+          "summary": "Software built for the way your organization actually works.",
+          "description": "",
+          "features": [
+            "Requirement analysis",
+            "Business and management systems",
+            "Billing, inventory and CRM tools",
+            "Training and support"
+          ],
+          "image": "",
+          "enquiryType": "Software Development",
+          "published": true
+        },
+        {
+          "id": "e824b4e7-e3e2-4b82-a086-db2bc3aa6d0a",
+          "name": "SaaS & Cloud Solutions",
+          "summary": "Scalable cloud platforms and subscription software.",
+          "description": "",
+          "features": [
+            "SaaS product development",
+            "Cloud hosting and deployment",
+            "Multi-user and role-based access",
+            "Backups and scaling"
+          ],
+          "image": "",
+          "enquiryType": "Software Development",
+          "published": true
+        },
+        {
+          "id": "a1974d8e-cfee-4d4b-a475-195a68c45ea4",
+          "name": "Web Applications & Portals",
+          "summary": "Online portals and web apps for customers, staff and members.",
+          "description": "",
+          "features": [
+            "Customer and member portals",
+            "Booking and registration systems",
+            "Admin dashboards",
+            "Secure logins"
+          ],
+          "image": "",
+          "enquiryType": "Web Development",
+          "published": true
+        },
+        {
+          "id": "99662597-efff-44ec-ae64-e9ea64224484",
+          "name": "AI & Automation Solutions",
+          "summary": "AI tools and automation that save time and reduce manual work.",
+          "description": "",
+          "features": [
+            "Chatbots and AI assistants",
+            "Workflow automation",
+            "Document and data processing",
+            "AI integration into existing systems"
+          ],
+          "image": "",
+          "enquiryType": "Software Development",
+          "published": true
+        },
+        {
+          "id": "cab563d1-4848-435a-9262-203de7b4c272",
+          "name": "IT Infrastructure & Support",
+          "summary": "Reliable IT setup and support to keep your business running.",
+          "description": "",
+          "features": [
+            "Network and system setup",
+            "Hardware and software installation",
+            "Maintenance and troubleshooting",
+            "On-call support"
+          ],
+          "image": "",
+          "enquiryType": "Other Enquiries",
+          "published": true
+        },
+        {
+          "id": "d38a98fa-9ace-419e-b7f1-7087859149d9",
+          "name": "Cybersecurity Solutions",
+          "summary": "Protection for your systems, data and online presence.",
+          "description": "",
+          "features": [
+            "Security assessments",
+            "Website and server hardening",
+            "Data protection and backups",
+            "Security awareness guidance"
+          ],
+          "image": "",
+          "enquiryType": "Software Development",
+          "published": true
+        },
+        {
+          "id": "705f17f8-43bd-4f5d-a710-f9e2d652299d",
+          "name": "Database Management",
+          "summary": "Well-organized, secure and fast databases for your applications.",
+          "description": "",
+          "features": [
+            "Database design",
+            "Migration and clean-up",
+            "Performance tuning",
+            "Backup and recovery"
+          ],
+          "image": "",
+          "enquiryType": "Software Development",
+          "published": true
+        },
+        {
+          "id": "fd8be2f4-6009-41d6-8558-a53b9c710c6f",
+          "name": "API & System Integrations",
+          "summary": "Connect your apps, payment gateways and third-party services.",
+          "description": "",
+          "features": [
+            "Custom API development",
+            "Payment gateway integration",
+            "Third-party service integration",
+            "Data sync between systems"
+          ],
+          "image": "",
+          "enquiryType": "Software Development",
+          "published": true
+        },
+        {
+          "id": "1d78352e-c056-4956-90a7-825c0714a610",
+          "name": "Digital Transformation",
+          "summary": "Move your processes from paper and spreadsheets to digital systems.",
+          "description": "",
+          "features": [
+            "Process review",
+            "Digitization roadmap",
+            "System implementation",
+            "Staff onboarding"
+          ],
+          "image": "",
+          "enquiryType": "Software Development",
+          "published": true
+        },
+        {
+          "id": "7a0df143-4145-4385-a6ec-c9ccffd141c2",
+          "name": "Technology Consulting",
+          "summary": "Practical advice on choosing and planning the right technology.",
+          "description": "",
+          "features": [
+            "Technology assessment",
+            "Solution planning",
+            "Vendor and tool selection",
+            "Project guidance"
+          ],
+          "image": "",
+          "enquiryType": "Other Enquiries",
+          "published": true
+        }
+      ]
+    },
+    {
+      "id": "90b53afc-93a5-4c85-9134-68b8bb0da27d",
+      "slug": "digital-marketing",
+      "name": "AMDG DIGITAL MARKETING",
+      "navLabel": "Digital Marketing",
+      "pillars": [
+        "Marketing",
+        "Advertising",
+        "Communication",
+        "Growth"
+      ],
+      "tagline": "Connecting brands with audiences through meaningful digital experiences.",
+      "summary": "Helping businesses reach their audience through digital advertising, social media and strategic marketing.",
+      "intro": [
+        "Helping businesses reach their audience through digital advertising, social media and strategic marketing."
+      ],
+      "closing": "",
+      "published": true,
+      "services": [
+        {
+          "id": "04b10244-6a5f-4870-8004-ea1caba86fbf",
+          "name": "Social Media Management",
+          "summary": "Consistent, engaging social media pages managed for you.",
+          "description": "",
+          "features": [
+            "Content calendar",
+            "Post design and captions",
+            "Page management",
+            "Monthly reports"
+          ],
+          "image": "",
+          "enquiryType": "Digital Marketing",
+          "published": true
+        },
+        {
+          "id": "7fd4ab5b-d11b-4d0a-a974-dafbe09235ba",
+          "name": "Digital Advertising Campaigns",
+          "summary": "Paid campaigns that put your business in front of the right people.",
+          "description": "",
+          "features": [
+            "Campaign strategy",
+            "Ad creatives and copy",
+            "Audience targeting",
+            "Budget and performance tracking"
+          ],
+          "image": "",
+          "enquiryType": "Promotions & Advertising",
+          "published": true
+        },
+        {
+          "id": "088a1ff2-2ffc-45e6-8793-67e0b3f93a62",
+          "name": "Search Engine Optimization (SEO)",
+          "summary": "Help customers find you on Google without paying for every click.",
+          "description": "",
+          "features": [
+            "Website SEO audit",
+            "Keyword research",
+            "On-page optimization",
+            "Google Business Profile setup"
+          ],
+          "image": "",
+          "enquiryType": "Digital Marketing",
+          "published": true
+        },
+        {
+          "id": "6fd6a825-9efe-4ee3-b1a4-499ad5eff11f",
+          "name": "Search Engine Marketing (SEM)",
+          "summary": "Google Ads campaigns that bring ready-to-act visitors.",
+          "description": "",
+          "features": [
+            "Google Ads setup",
+            "Keyword and bid planning",
+            "Ad copy",
+            "Conversion tracking"
+          ],
+          "image": "",
+          "enquiryType": "Digital Marketing",
+          "published": true
+        },
+        {
+          "id": "512d40ae-c7fc-4dd1-ace4-85070caf829d",
+          "name": "Social Media Advertising",
+          "summary": "Targeted ads on Facebook, Instagram and other platforms.",
+          "description": "",
+          "features": [
+            "Facebook and Instagram ads",
+            "Audience targeting",
+            "Creative testing",
+            "Lead and sales campaigns"
+          ],
+          "image": "",
+          "enquiryType": "Promotions & Advertising",
+          "published": true
+        },
+        {
+          "id": "306e32a4-1b3e-4f00-a8a8-bff0ade12743",
+          "name": "Content Marketing & Branding",
+          "summary": "Content that builds trust and a recognizable brand voice.",
+          "description": "",
+          "features": [
+            "Brand messaging",
+            "Blogs and articles",
+            "Video and visual content",
+            "Content strategy"
+          ],
+          "image": "",
+          "enquiryType": "Digital Marketing",
+          "published": true
+        },
+        {
+          "id": "82d0b681-ba71-454d-846d-ba0bff4e8715",
+          "name": "Email & WhatsApp Marketing",
+          "summary": "Direct campaigns that keep your customers informed and coming back.",
+          "description": "",
+          "features": [
+            "Email newsletters",
+            "WhatsApp broadcast campaigns",
+            "Contact list management",
+            "Campaign reports"
+          ],
+          "image": "",
+          "enquiryType": "Digital Marketing",
+          "published": true
+        },
+        {
+          "id": "5460f7e2-84bc-4869-a5d2-5db76a5aa4e8",
+          "name": "Influencer Marketing",
+          "summary": "Reach new audiences through creators they already follow.",
+          "description": "",
+          "features": [
+            "Influencer identification",
+            "Campaign planning",
+            "Collaboration management",
+            "Result tracking"
+          ],
+          "image": "",
+          "enquiryType": "Promotions & Advertising",
+          "published": true
+        },
+        {
+          "id": "aa3699d3-db27-45b9-b114-89d3bdd9f577",
+          "name": "Lead Generation",
+          "summary": "Campaigns and landing pages designed to bring you enquiries.",
+          "description": "",
+          "features": [
+            "Lead campaigns",
+            "Landing pages and forms",
+            "Lead tracking",
+            "Follow-up automation"
+          ],
+          "image": "",
+          "enquiryType": "Digital Marketing",
+          "published": true
+        },
+        {
+          "id": "c87cc1e3-725d-441a-998d-3695f6e17564",
+          "name": "Online Reputation Management",
+          "summary": "Build and protect how people see your business online.",
+          "description": "",
+          "features": [
+            "Review monitoring",
+            "Response management",
+            "Review generation",
+            "Brand mention tracking"
+          ],
+          "image": "",
+          "enquiryType": "Digital Marketing",
+          "published": true
+        },
+        {
+          "id": "ef0d7c5b-12bd-4519-b555-610fb1dd9268",
+          "name": "Marketing Strategy & Consultancy",
+          "summary": "A clear marketing plan built around your goals and budget.",
+          "description": "",
+          "features": [
+            "Market and competitor review",
+            "Marketing plan",
+            "Channel and budget planning",
+            "Ongoing consultation"
+          ],
+          "image": "",
+          "enquiryType": "Digital Marketing",
+          "published": true
+        },
+        {
+          "id": "d89e84e7-a169-4ccf-ae69-f3a3d45b79a7",
+          "name": "Analytics & Performance Marketing",
+          "summary": "Measure what works and spend where it brings results.",
+          "description": "",
+          "features": [
+            "Analytics setup",
+            "Conversion tracking",
+            "Performance dashboards",
+            "Optimization reports"
+          ],
+          "image": "",
+          "enquiryType": "Digital Marketing",
+          "published": true
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "7d3d7cf0-6bb2-4f53-a0db-e8f80abe0b9b",
+      "division": "technologies",
+      "title": "Pope John Paul II Institute",
+      "projectType": "Institutional website",
+      "summary": "A modern institutional website built to showcase academic programmes, counselling services and institutional information.",
+      "description": "",
+      "tags": [
+        "Next.js",
+        "Tailwind CSS"
+      ],
+      "images": [
+        "/works/tech/pope-john-paul-institute-shot.webp"
+      ],
+      "videos": [],
+      "liveUrl": "https://www.popejohnpaulinstitute.com/",
+      "links": [],
+      "published": true
+    },
+    {
+      "id": "d3ef83c4-c437-4e9f-ba25-379531cad41f",
+      "division": "technologies",
+      "title": "GSRT Kerala",
+      "projectType": "Non-profit website",
+      "summary": "A website developed for a non-profit organization.",
+      "description": "",
+      "tags": [
+        "Next.js",
+        "Tailwind CSS",
+        "Google Drive API"
+      ],
+      "images": [
+        "/works/tech/gsrt-kerala-shot.webp"
+      ],
+      "videos": [],
+      "liveUrl": "https://www.gsrtckerala.org/",
+      "links": [],
+      "published": true
+    },
+    {
+      "id": "beb61d3c-e2dd-4a5c-ad33-3d03b7f76fdd",
+      "division": "technologies",
+      "title": "Zelenz",
+      "projectType": "Business website",
+      "summary": "Modern corporate business website engineered with responsive architecture and clean interface design for a client.",
+      "description": "",
+      "tags": [
+        "Next.js",
+        "Tailwind CSS"
+      ],
+      "images": [
+        "/works/tech/zelenz-shot.webp"
+      ],
+      "videos": [],
+      "liveUrl": "https://www.zelenz.in/",
+      "links": [],
+      "published": true
+    }
+  ],
+  "departments": [
+    {
+      "id": "3e1fe4e8-5c2a-4241-ae97-8c399f61bb67",
+      "slug": "graphic-design",
+      "name": "Graphic Design & Creative Media",
+      "summary": "Support live AMDG MEDIA projects: social graphics, branding, layouts and print files.",
+      "learn": [
+        "Design for social media and print",
+        "Apply brand guidelines",
+        "Prepare print-ready files",
+        "Present and revise work with feedback"
+      ],
+      "eligibility": "Students of any stream with a design portfolio (school or personal work is fine).",
+      "skills": [
+        "Photoshop, Illustrator, Figma or Canva",
+        "A sense of layout and typography",
+        "A few samples of your work"
+      ],
+      "published": true
+    },
+    {
+      "id": "f9114e28-34c8-434e-a23c-37dca5a0304a",
+      "slug": "photography-videography",
+      "name": "Photography & Videography",
+      "summary": "Assist on shoots and edits for brands, events and AMDG MEDIA content.",
+      "learn": [
+        "Camera, lighting and composition basics",
+        "Assist on product, event and promo shoots",
+        "Edit photos and short videos",
+        "Plan shots from a creative brief"
+      ],
+      "eligibility": "Students of any stream with an interest in photography or video.",
+      "skills": [
+        "Basic camera or phone photography",
+        "Lightroom, Premiere Pro or similar (helpful)",
+        "A few samples of your work (helpful)"
+      ],
+      "published": true
+    },
+    {
+      "id": "e16d3780-51c4-49c7-8e59-3bc18119ace2",
+      "slug": "website-development",
+      "name": "Website Development",
+      "summary": "Work on real websites with the AMDG TECHNOLOGIES team: layouts, components, forms and deployment.",
+      "learn": [
+        "Build responsive pages with HTML, CSS and JavaScript",
+        "Work with a modern framework such as React or Next.js",
+        "Use Git and deploy a live site",
+        "Follow a real client brief"
+      ],
+      "eligibility": "MCA and BCA students; other computer science students are welcome to apply.",
+      "skills": [
+        "HTML, CSS, JavaScript",
+        "Basics of React (helpful)",
+        "Git (helpful)"
+      ],
+      "published": true
+    },
+    {
+      "id": "7355f532-7b78-4029-b3a9-8656ffe49541",
+      "slug": "mobile-app-development",
+      "name": "Mobile App Development",
+      "summary": "Help prototype and build mobile and cross-platform app features, from screens to APIs.",
+      "learn": [
+        "Design and build app screens",
+        "Connect an app to APIs and data",
+        "Test on real devices",
+        "Prepare a release build"
+      ],
+      "eligibility": "MCA and BCA students; other computer science students are welcome to apply.",
+      "skills": [
+        "Flutter or React Native (either)",
+        "Programming basics",
+        "APIs (helpful)"
+      ],
+      "published": true
+    },
+    {
+      "id": "4bfb8dcd-8fac-4fd6-ab28-7ab71b996890",
+      "slug": "software-development",
+      "name": "Software Development",
+      "summary": "Contribute to business software, web applications and automation tools built by AMDG TECHNOLOGIES.",
+      "learn": [
+        "Turn requirements into working features",
+        "Work with databases and APIs",
+        "Write, test and debug code in a team",
+        "Use Git and code reviews"
+      ],
+      "eligibility": "MCA, BCA and other computer science or IT students.",
+      "skills": [
+        "One programming language (e.g. JavaScript, Python, Java)",
+        "Database basics (helpful)",
+        "Git (helpful)"
+      ],
+      "published": true
+    },
+    {
+      "id": "36259a53-0603-4e6e-ac89-8495c90e85b8",
+      "slug": "digital-marketing",
+      "name": "Digital Marketing",
+      "summary": "Plan content, run social media campaigns and learn to read the numbers behind them.",
+      "learn": [
+        "Plan a content calendar",
+        "Write captions and run a campaign",
+        "Read insights and write a short report",
+        "Basics of SEO"
+      ],
+      "eligibility": "Students of any stream with an interest in marketing and social media.",
+      "skills": [
+        "Good written communication",
+        "Familiarity with Instagram, Facebook or LinkedIn",
+        "Canva or similar (helpful)"
+      ],
+      "published": true
+    }
+  ]
+}
