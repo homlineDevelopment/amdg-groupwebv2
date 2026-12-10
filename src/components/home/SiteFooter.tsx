@@ -128,7 +128,7 @@ export default function SiteFooter() {
                         title={isWhatsApp ? "Chat on WhatsApp" : s.label}
                         className={`flex h-11 w-11 items-center justify-center rounded-full border transition hover:scale-110 ${
                           isWhatsApp
-                            ? "border-[#25D366]/50 text-[#25D366] hover:bg-[#25D366] hover:text-white"
+                            ? "border-accent/50 text-accent hover:bg-accent hover:text-charcoal"
                             : "border-white/15 text-white/75 hover:border-accent hover:text-accent"
                         }`}
                       >
