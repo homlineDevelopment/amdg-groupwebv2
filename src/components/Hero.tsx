@@ -46,7 +46,7 @@ export default function Hero({ section, data }: SectionProps) {
           {x.secondaryLabel && (
             <ModalButton
               action="join"
-              className="rounded-full border border-white/30 bg-white/5 px-7 py-3.5 font-semibold text-white backdrop-blur transition hover:border-white hover:bg-white/10"
+              className="rounded-full border border-white/30 bg-white/5 px-7 py-3.5 font-semibold text-white backdrop-blur transition hover:border-accent hover:bg-accent/10 hover:text-accent"
             >
               {x.secondaryLabel}
             </ModalButton>

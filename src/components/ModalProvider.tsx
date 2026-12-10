@@ -91,7 +91,7 @@ export default function ModalProvider({
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className="rounded-full px-2 text-2xl leading-none text-white/60 hover:text-white"
+                className="rounded-full px-2 text-2xl leading-none text-white/60 transition hover:text-accent"
               >
                 ×
               </button>

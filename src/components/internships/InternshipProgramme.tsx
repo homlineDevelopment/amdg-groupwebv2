@@ -230,7 +230,7 @@ function ApplicationForm({
           >
             Open {sent.channel === "whatsapp" ? "WhatsApp" : "email"} again
           </a>
-          <button type="button" onClick={() => setSent(null)} className="rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold text-white hover:border-white">
+          <button type="button" onClick={() => setSent(null)} className="rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-accent hover:text-accent">
             Edit application
           </button>
         </div>
