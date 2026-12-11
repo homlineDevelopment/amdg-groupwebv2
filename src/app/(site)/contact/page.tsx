@@ -81,7 +81,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="mt-1 block text-lg font-semibold text-white hover:text-accent"
                 >
-                  {brand.phone}
+                  {brand.whatsappDisplay}
                 </a>
                 <p className="mt-1 text-sm text-white/55">Chat with us</p>
               </div>

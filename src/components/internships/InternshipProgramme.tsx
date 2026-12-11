@@ -200,7 +200,7 @@ function ApplicationForm({
     ].join("\n");
     const href =
       channel === "whatsapp"
-        ? `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(text)}`
+        ? `https://wa.me/${brand.internshipWhatsapp}?text=${encodeURIComponent(text)}`
         : `mailto:${brand.email}?subject=${encodeURIComponent(`Internship application: ${t("department")} – ${t("name")}`)}&body=${encodeURIComponent(text)}`;
     setSent({ channel, href });
     if (channel === "whatsapp") window.open(href, "_blank", "noopener,noreferrer");

@@ -12,8 +12,14 @@ export const brand = {
   logo: "/images/amdg-mark.webp",
   email: "groupamdg.india@gmail.com",
   phone: "+91 85905 27277",
-  /** WhatsApp number in international format, digits only. */
-  whatsapp: "918590527277",
+  /**
+   * WhatsApp numbers in international format, digits only.
+   * Internship enquiries go ONLY to `internshipWhatsapp`; every other enquiry
+   * and WhatsApp chat link goes to `whatsapp`.
+   */
+  whatsapp: "916282268453",
+  whatsappDisplay: "+91 62822 68453",
+  internshipWhatsapp: "918590527277",
 };
 
 export const navLinks: Array<{ label: string; href: string; children?: Array<{ label: string; href: string }> }> = [
@@ -176,7 +182,7 @@ export const footer = {
     { label: "Instagram", href: "https://www.instagram.com/amdg_media.official/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/amdg-group-pvt-ltd/" },
     { label: "YouTube", href: "" },
-    { label: "WhatsApp", href: "https://wa.me/918590527277" },
+    { label: "WhatsApp", href: "https://wa.me/916282268453" },
   ],
   copyright: "© 2026 AMDG MEDIA & TECHNOLOGIES. All Rights Reserved.",
 };

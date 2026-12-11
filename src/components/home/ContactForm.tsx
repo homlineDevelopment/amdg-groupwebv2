@@ -51,7 +51,7 @@ export default function ContactForm({ idPrefix = "home", defaultEnquiry = "", se
     const text = lines.join("\n");
     const href =
       channel === "whatsapp"
-        ? `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(text)}`
+        ? `https://wa.me/${data.enquiryType === "Internship" ? brand.internshipWhatsapp : brand.whatsapp}?text=${encodeURIComponent(text)}`
         : `mailto:${brand.email}?subject=${encodeURIComponent(`Website enquiry: ${service ?? data.enquiryType}`)}&body=${encodeURIComponent(text)}`;
 
     setSentVia({ channel, href });
