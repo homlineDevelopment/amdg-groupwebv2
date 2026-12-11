@@ -14,6 +14,8 @@ export interface Department {
   learn: string[];
   eligibility: string;
   skills: string[];
+  /** Flashcard image (set in the admin panel). */
+  image?: string;
 }
 
 export const internshipPage = {

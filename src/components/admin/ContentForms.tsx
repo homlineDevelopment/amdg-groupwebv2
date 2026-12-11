@@ -128,6 +128,12 @@ export function DepartmentForm({ department }: { department?: DepartmentItem }) 
         <TextArea name="learn" label="What you'll learn" defaultValue={department?.learn.join("\n")} rows={5} hint="One per line." />
         <TextArea name="eligibility" label="Who can apply" defaultValue={department?.eligibility} rows={2} />
         <TextArea name="skills" label="Helpful skills" defaultValue={department?.skills.join("\n")} rows={3} hint="One per line." />
+        <MediaInput
+          name="image"
+          label="Flashcard image (optional)"
+          initial={department?.image ? [department.image] : []}
+          hint="Shown at the top of the course flashcard. JPG, PNG, WebP, AVIF or GIF, up to 4 MB."
+        />
       </Section>
       <CheckboxField name="published" label="Published (open for applications)" defaultChecked={department?.published ?? true} />
       <SubmitButton>{department ? "Save changes" : "Create course"}</SubmitButton>

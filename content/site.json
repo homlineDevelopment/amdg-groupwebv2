@@ -657,7 +657,8 @@
         "A sense of layout and typography",
         "A few samples of your work"
       ],
-      "published": true
+      "published": true,
+      "image": "/images/internships/graphic-design-and-creative-media.webp"
     },
     {
       "id": "f9114e28-34c8-434e-a23c-37dca5a0304a",
@@ -676,7 +677,8 @@
         "Lightroom, Premiere Pro or similar (helpful)",
         "A few samples of your work (helpful)"
       ],
-      "published": true
+      "published": true,
+      "image": "/images/internships/photography-and-videography.webp"
     },
     {
       "id": "e16d3780-51c4-49c7-8e59-3bc18119ace2",
@@ -695,7 +697,8 @@
         "Basics of React (helpful)",
         "Git (helpful)"
       ],
-      "published": true
+      "published": true,
+      "image": "/images/internships/website-development.webp"
     },
     {
       "id": "7355f532-7b78-4029-b3a9-8656ffe49541",
@@ -714,7 +717,8 @@
         "Programming basics",
         "APIs (helpful)"
       ],
-      "published": true
+      "published": true,
+      "image": "/images/internships/mobile-app-development.webp"
     },
     {
       "id": "4bfb8dcd-8fac-4fd6-ab28-7ab71b996890",
@@ -733,7 +737,8 @@
         "Database basics (helpful)",
         "Git (helpful)"
       ],
-      "published": true
+      "published": true,
+      "image": "/images/internships/software-development.webp"
     },
     {
       "id": "36259a53-0603-4e6e-ac89-8495c90e85b8",
@@ -752,7 +757,8 @@
         "Familiarity with Instagram, Facebook or LinkedIn",
         "Canva or similar (helpful)"
       ],
-      "published": true
+      "published": true,
+      "image": "/images/internships/digital-marketing.webp"
     }
   ]
 }

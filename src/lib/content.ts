@@ -119,7 +119,7 @@ export async function getPublicDepartments(): Promise<Department[]> {
   const content = await readBundledContent();
   return content.departments
     .filter((d) => d.published)
-    .map((d) => ({ id: d.slug, name: d.name, summary: d.summary, learn: d.learn, eligibility: d.eligibility, skills: d.skills }));
+    .map((d) => ({ id: d.slug, name: d.name, summary: d.summary, learn: d.learn, eligibility: d.eligibility, skills: d.skills, image: d.image || undefined }));
 }
 
 export interface PublicWorks {

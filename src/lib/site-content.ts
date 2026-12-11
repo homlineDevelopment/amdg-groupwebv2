@@ -59,6 +59,8 @@ export interface DepartmentItem {
   learn: string[];
   eligibility: string;
   skills: string[];
+  /** Flashcard image. Optional; older content has none. */
+  image?: string;
   published: boolean;
 }
 

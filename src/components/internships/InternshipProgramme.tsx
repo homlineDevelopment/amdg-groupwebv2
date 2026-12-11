@@ -63,9 +63,14 @@ function DepartmentCard({ dept, index, onApply }: { dept: Department; index: num
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_0%,rgba(242,140,40,0.22),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
+          {dept.image && (
+            // Optional course image uploaded in the admin panel
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={dept.image} alt="" draggable={false} className="relative -mx-6 -mt-6 mb-5 h-36 w-[calc(100%+3rem)] max-w-none object-cover" />
+          )}
           <p className="relative text-xs font-bold tracking-[0.22em] text-accent uppercase">Internship</p>
           <h3 className="relative mt-3 text-2xl leading-snug font-extrabold text-white">{dept.name}</h3>
-          <p className="relative mt-4 flex-1 text-lg leading-relaxed text-white/70">{dept.summary}</p>
+          <p className={`relative mt-4 flex-1 text-lg leading-relaxed text-white/70 ${dept.image ? "line-clamp-3" : ""}`}>{dept.summary}</p>
           <div className="relative flex items-center justify-between gap-3">
             <button
               type="button"

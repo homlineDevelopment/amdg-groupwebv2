@@ -246,7 +246,11 @@ export async function saveDepartment(_prev: FormState, fd: FormData): Promise<Fo
   const values = fdValues(fd);
   const name = fdString(fd, "name", 120);
   const slug = slugify(fdString(fd, "slug", 80) || name);
-  if (name.length < 2) return { fieldErrors: { name: "Enter the course name." }, values };
+  const image = mediaUrls(fd, "image");
+  const fieldErrors: Record<string, string> = {};
+  if (name.length < 2) fieldErrors.name = "Enter the course name.";
+  if (image === null) fieldErrors.image = "That image isn't valid. Upload it again.";
+  if (Object.keys(fieldErrors).length) return { fieldErrors, values };
 
   const newId = randomUUID();
   const result = await mutate(admin, `${id ? "Updated" : "Created"} internship course “${name}”`, (c) => {
@@ -258,6 +262,7 @@ export async function saveDepartment(_prev: FormState, fd: FormData): Promise<Fo
       learn: lines(fdString(fd, "learn", 2000)),
       eligibility: fdString(fd, "eligibility", 500),
       skills: lines(fdString(fd, "skills", 1000)),
+      image: image![0] ?? "",
       published: fdBool(fd, "published"),
     };
     if (id) {
