@@ -9,7 +9,7 @@ import WordReveal from "@/components/WordReveal";
 import ContactForm from "@/components/home/ContactForm";
 import LineIcon, { lineIcons } from "@/components/LineIcon";
 import SocialIcon from "@/components/SocialIcon";
-import { telHref } from "@/lib/format";
+import { mapsSearchUrl, telHref } from "@/lib/format";
 import { contactPage as c } from "@/data/contactPage";
 import { brand, footer } from "@/data/home";
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description: `Contact ${brand.name}: ${c.phones.join(", ")}, ${c.email}. ${c.address.join(", ")}.`,
 };
 
-const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.mapQuery)}`;
+const mapsLink = mapsSearchUrl(c.mapQuery);
 const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&output=embed`;
 
 function Icon({ path }: { path: string }) {

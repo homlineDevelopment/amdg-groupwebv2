@@ -14,8 +14,9 @@ import FooterHeading from "@/components/home/FooterHeading";
 import FooterSection from "@/components/home/FooterSection";
 import LineIcon, { lineIcons } from "@/components/LineIcon";
 import SocialIcon from "@/components/SocialIcon";
+import { contactPage } from "@/data/contactPage";
 import { brand, footer } from "@/data/home";
-import { telHref } from "@/lib/format";
+import { mapsSearchUrl, telHref } from "@/lib/format";
 
 const linkHover = "transition hover:text-accent";
 
@@ -44,12 +45,38 @@ function AnimatedBadge() {
 }
 
 /** Bordered card with an animated orange icon and a list of lines; stacked and centred on phones. */
-function InfoCard({ icon, title, lines, as: Tag = "p" }: { icon: ReactNode; title: string; lines: string[]; as?: "p" | "address" }) {
+function InfoCard({
+  icon,
+  title,
+  lines,
+  as: Tag = "p",
+  link,
+}: {
+  icon: ReactNode;
+  title: string;
+  lines: string[];
+  as?: "p" | "address";
+  /** Makes the icon a link (opens in a new tab), e.g. the address in Google Maps. */
+  link?: { href: string; label: string };
+}) {
+  const iconBox =
+    "relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-accent/10 text-accent ring-1 ring-accent/30";
   return (
     <div className="group flex gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-accent/40 max-sm:flex-col max-sm:items-center max-sm:text-center sm:p-7">
-      <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-accent/10 text-accent ring-1 ring-accent/30">
-        {icon}
-      </span>
+      {link ? (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${link.label} (opens in a new tab)`}
+          title={link.label}
+          className={`${iconBox} transition hover:scale-110 hover:bg-accent/20 hover:ring-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+        >
+          {icon}
+        </a>
+      ) : (
+        <span className={iconBox}>{icon}</span>
+      )}
       <div>
         <FooterHeading center>{title}</FooterHeading>
         <Tag className="mt-3 leading-relaxed text-white/70 not-italic">
@@ -174,7 +201,13 @@ export default function SiteFooter() {
 
       {/* Address and Registration: a row of two cards under the columns (always shown). */}
       <div className="mx-auto grid max-w-7xl gap-4 px-4 pb-12 sm:grid-cols-2 sm:gap-6 sm:px-6 sm:pb-16">
-        <InfoCard icon={<AnimatedPin />} title="Address" as="address" lines={footer.address} />
+        <InfoCard
+          icon={<AnimatedPin />}
+          title="Address"
+          as="address"
+          lines={footer.address}
+          link={{ href: mapsSearchUrl(contactPage.mapQuery), label: "Open our address in Google Maps" }}
+        />
         <InfoCard icon={<AnimatedBadge />} title="Registration" lines={footer.registration} />
       </div>
       {/* data-no-appear: this bar is the last thing on the page, so it can never scroll far
