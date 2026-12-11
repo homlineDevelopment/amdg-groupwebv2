@@ -22,16 +22,15 @@ import { mapsSearchUrl, telHref } from "@/lib/format";
 const linkHover = "transition hover:text-accent";
 
 /**
- * Follow Us icons, styled like the Address pin box (rounded square, soft tint,
- * thin ring) but in each network's signature colour. Instagram's symbol is
- * drawn in its gradient (SocialIcon brandGradient).
+ * Follow Us icons: just the symbol, in each network's signature colour (no
+ * background). Instagram's symbol is drawn in its gradient (SocialIcon brandGradient).
  */
 const socialColors: Record<string, string> = {
-  instagram: "bg-[#d6249f]/10 ring-[#d6249f]/35 hover:bg-[#d6249f]/20 hover:ring-[#d6249f]",
-  linkedin: "bg-[#0a66c2]/15 text-[#2d8cf0] ring-[#0a66c2]/45 hover:bg-[#0a66c2]/25 hover:ring-[#2d8cf0]",
-  whatsapp: "bg-[#25d366]/10 text-[#25d366] ring-[#25d366]/35 hover:bg-[#25d366]/20 hover:ring-[#25d366]",
-  facebook: "bg-[#1877f2]/10 text-[#1877f2] ring-[#1877f2]/35 hover:bg-[#1877f2]/20 hover:ring-[#1877f2]",
-  youtube: "bg-[#ff0000]/10 text-[#ff0000] ring-[#ff0000]/35 hover:bg-[#ff0000]/20 hover:ring-[#ff0000]",
+  instagram: "",
+  linkedin: "text-[#2d8cf0]",
+  whatsapp: "text-[#25d366]",
+  facebook: "text-[#1877f2]",
+  youtube: "text-[#ff0000]",
 };
 
 /** Map pin that drops onto the spot, with a ripple where it lands (CSS in globals.css). */
@@ -128,9 +127,9 @@ export default function SiteFooter() {
 
           <div className="mt-8">
             <FooterHeading>Follow Us</FooterHeading>
-            <ul className="mt-4 flex flex-wrap gap-3">
+            <ul className="mt-3 -ml-1.5 flex flex-wrap gap-2">
               {social.map((s) => {
-                const icon = <SocialIcon label={s.label} className="h-6 w-6" brandGradient />;
+                const icon = <SocialIcon label={s.label} className="h-8 w-8" brandGradient />;
                 const isWhatsApp = s.label.toLowerCase() === "whatsapp";
                 return (
                   <li key={s.label}>
@@ -141,7 +140,7 @@ export default function SiteFooter() {
                         rel="noopener noreferrer"
                         aria-label={`${isWhatsApp ? "Chat with us on WhatsApp" : s.label} (opens in a new tab)`}
                         title={isWhatsApp ? "Chat on WhatsApp" : s.label}
-                        className={`flex h-12 w-12 items-center justify-center rounded-xl ring-1 transition hover:scale-110 ${socialColors[s.label.toLowerCase()] ?? "bg-accent/10 text-accent ring-accent/30"}`}
+                        className={`flex h-11 w-11 items-center justify-center transition hover:scale-115 hover:brightness-125 ${socialColors[s.label.toLowerCase()] ?? "text-accent"}`}
                       >
                         {icon}
                       </a>
