@@ -21,13 +21,17 @@ import { mapsSearchUrl, telHref } from "@/lib/format";
 
 const linkHover = "transition hover:text-accent";
 
-/** Official brand colours for the Follow Us icons (white symbol on the brand colour). */
+/**
+ * Follow Us icons, styled like the Address pin box (rounded square, soft tint,
+ * thin ring) but in each network's signature colour. Instagram's symbol is
+ * drawn in its gradient (SocialIcon brandGradient).
+ */
 const socialColors: Record<string, string> = {
-  instagram: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285aeb_90%)]",
-  linkedin: "bg-[#0a66c2]",
-  whatsapp: "bg-[#25d366]",
-  facebook: "bg-[#1877f2]",
-  youtube: "bg-[#ff0000]",
+  instagram: "bg-[#d6249f]/10 ring-[#d6249f]/35 hover:bg-[#d6249f]/20 hover:ring-[#d6249f]",
+  linkedin: "bg-[#0a66c2]/15 text-[#2d8cf0] ring-[#0a66c2]/45 hover:bg-[#0a66c2]/25 hover:ring-[#2d8cf0]",
+  whatsapp: "bg-[#25d366]/10 text-[#25d366] ring-[#25d366]/35 hover:bg-[#25d366]/20 hover:ring-[#25d366]",
+  facebook: "bg-[#1877f2]/10 text-[#1877f2] ring-[#1877f2]/35 hover:bg-[#1877f2]/20 hover:ring-[#1877f2]",
+  youtube: "bg-[#ff0000]/10 text-[#ff0000] ring-[#ff0000]/35 hover:bg-[#ff0000]/20 hover:ring-[#ff0000]",
 };
 
 /** Map pin that drops onto the spot, with a ripple where it lands (CSS in globals.css). */
@@ -126,7 +130,7 @@ export default function SiteFooter() {
             <FooterHeading>Follow Us</FooterHeading>
             <ul className="mt-4 flex flex-wrap gap-3">
               {social.map((s) => {
-                const icon = <SocialIcon label={s.label} />;
+                const icon = <SocialIcon label={s.label} className="h-6 w-6" brandGradient />;
                 const isWhatsApp = s.label.toLowerCase() === "whatsapp";
                 return (
                   <li key={s.label}>
@@ -137,7 +141,7 @@ export default function SiteFooter() {
                         rel="noopener noreferrer"
                         aria-label={`${isWhatsApp ? "Chat with us on WhatsApp" : s.label} (opens in a new tab)`}
                         title={isWhatsApp ? "Chat on WhatsApp" : s.label}
-                        className={`flex h-11 w-11 items-center justify-center rounded-full text-white shadow-lg shadow-black/30 transition hover:scale-110 hover:brightness-110 ${socialColors[s.label.toLowerCase()] ?? "bg-white/10"}`}
+                        className={`flex h-12 w-12 items-center justify-center rounded-xl ring-1 transition hover:scale-110 ${socialColors[s.label.toLowerCase()] ?? "bg-accent/10 text-accent ring-accent/30"}`}
                       >
                         {icon}
                       </a>

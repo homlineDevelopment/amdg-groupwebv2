@@ -15,14 +15,35 @@ const filled: Record<string, string> = {
     "M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z",
 };
 
-export default function SocialIcon({ label, className = "h-5 w-5" }: { label: string; className?: string }) {
+export default function SocialIcon({
+  label,
+  className = "h-5 w-5",
+  brandGradient = false,
+}: {
+  label: string;
+  className?: string;
+  /** Instagram only: draw the symbol in Instagram's own yellow-pink-purple gradient instead of currentColor. */
+  brandGradient?: boolean;
+}) {
   const key = label.trim().toLowerCase();
   if (key === "instagram") {
+    const paint = brandGradient ? "url(#instagram-brand-gradient)" : "currentColor";
     return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke={paint} strokeWidth="2">
+        {brandGradient && (
+          <defs>
+            <radialGradient id="instagram-brand-gradient" cx="0.3" cy="1.07" r="1.3">
+              <stop offset="0" stopColor="#fdf497" />
+              <stop offset="0.1" stopColor="#fdf497" />
+              <stop offset="0.45" stopColor="#fd5949" />
+              <stop offset="0.6" stopColor="#d6249f" />
+              <stop offset="0.9" stopColor="#285aeb" />
+            </radialGradient>
+          </defs>
+        )}
         <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
         <circle cx="12" cy="12" r="4.3" />
-        <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        <circle cx="17.6" cy="6.4" r="1.1" fill={paint} stroke="none" />
       </svg>
     );
   }
