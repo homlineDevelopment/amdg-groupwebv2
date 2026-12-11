@@ -126,7 +126,7 @@ export function HomeInternships() {
       <Reveal variant="left" delay={0.1} className="mt-10">
         <FlashRail label="Internship benefits" itemClassName="w-[72vw] sm:w-[18rem] lg:w-[19rem]">
           {internships.benefits.map((b, i) => (
-            <BenefitFlashCard key={b} benefit={b} index={i}/>
+            <BenefitFlashCard key={b} benefit={b} image={internships.benefitImages[b]} index={i} />
           ))}
         </FlashRail>
       </Reveal>

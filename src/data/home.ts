@@ -138,6 +138,14 @@ export const internships = {
     "Opportunity to work on real projects",
     "Internship certificates subject to successful completion",
   ],
+  /** Photo for each benefit flashcard (keyed by the benefit text; sources in public/images/benefits/SOURCES.md). */
+  benefitImages: {
+    "Practical project experience": "/images/benefits/practical-project-experience.webp",
+    "Professional guidance": "/images/benefits/professional-guidance.webp",
+    "Collaborative working environment": "/images/benefits/collaborative-working-environment.webp",
+    "Opportunity to work on real projects": "/images/benefits/opportunity-to-work-on.webp",
+    "Internship certificates subject to successful completion": "/images/benefits/internship-certificates-subject-to.webp",
+  } as Record<string, string>,
 };
 
 export const contact = {

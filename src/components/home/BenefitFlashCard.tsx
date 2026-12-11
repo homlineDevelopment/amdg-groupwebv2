@@ -1,6 +1,6 @@
 "use client";
 /**
- * Internship benefit flashcard. Front: the benefit.
+ * Internship benefit flashcard. Front: a photo and the benefit.
  * Back: a short call to action with Apply Now. Tap/click flips it; the front
  * has the same looping light-sweep "flash" and gentle float as the service cards.
  */
@@ -10,10 +10,12 @@ import Link from "next/link";
 
 interface BenefitFlashCardProps {
   benefit: string;
+  /** Optional photo shown across the top of the front. */
+  image?: string;
   index: number;
 }
 
-export default function BenefitFlashCard({ benefit, index }: BenefitFlashCardProps) {
+export default function BenefitFlashCard({ benefit, image, index }: BenefitFlashCardProps) {
   const [flipped, setFlipped] = useState(false);
   const reduce = useReducedMotion();
   const face =
@@ -21,7 +23,7 @@ export default function BenefitFlashCard({ benefit, index }: BenefitFlashCardPro
 
   return (
     <motion.div
-      className="relative h-64"
+      className={`relative ${image ? "h-72" : "h-64"}`}
       animate={reduce ? undefined : { y: [0, -7, 0] }}
       transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: index * -1.3 }}
     >
@@ -49,6 +51,10 @@ export default function BenefitFlashCard({ benefit, index }: BenefitFlashCardPro
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_0%,rgba(242,140,40,0.25),transparent_60%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
+          {image && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={image} alt="" draggable={false} className="relative -mx-6 -mt-6 mb-4 h-36 w-[calc(100%+3rem)] max-w-none object-cover" />
+          )}
           <h3 className="mt-auto text-xl leading-snug font-bold text-white">{benefit}</h3>
           <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-accent transition duration-300 group-hover:scale-x-100" />
         </article>
