@@ -8,7 +8,7 @@ export const brand = {
   name: "AMDG MEDIA & TECHNOLOGIES",
   tagline: "Creating Creativity",
   poweredBy: "Powered By AMDG Group",
-  footerTagline: "Creative. Technology. Growth.",
+  footerTagline: "Creating Creativity",
   logo: "/images/amdg-mark.webp",
   email: "groupamdg.india@gmail.com",
   phone: "+91 85905 27277",

@@ -1,7 +1,8 @@
 /**
  * Footer from the Dec 10 blueprint: brand, Our Services, Useful Links,
  * Address, Registration, Follow Us and copyright. Server component.
- * Headings, dots, bullets, icons and link hovers use the theme orange. On
+ * Headings, dots, bullets, icons and link hovers use the theme orange; link
+ * text is white. Social icons use each network's own brand colour. On
  * phones, Our Services and Useful Links collapse into tap-to-expand sections
  * (FooterSection); the rest is always shown.
  * Layout: brand / services / links / contact in columns, then Address and
@@ -19,6 +20,15 @@ import { brand, footer } from "@/data/home";
 import { mapsSearchUrl, telHref } from "@/lib/format";
 
 const linkHover = "transition hover:text-accent";
+
+/** Official brand colours for the Follow Us icons (white symbol on the brand colour). */
+const socialColors: Record<string, string> = {
+  instagram: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285aeb_90%)]",
+  linkedin: "bg-[#0a66c2]",
+  whatsapp: "bg-[#25d366]",
+  facebook: "bg-[#1877f2]",
+  youtube: "bg-[#ff0000]",
+};
 
 /** Map pin that drops onto the spot, with a ripple where it lands (CSS in globals.css). */
 function AnimatedPin() {
@@ -110,7 +120,7 @@ export default function SiteFooter() {
               <span className="block text-xs tracking-[0.28em] text-white/70">&amp; TECHNOLOGIES</span>
             </p>
           </div>
-          <p className="mt-4 text-white/65">{brand.footerTagline}</p>
+          <p className="mt-4 text-white/80">{brand.footerTagline}</p>
 
           <div className="mt-8">
             <FooterHeading>Follow Us</FooterHeading>
@@ -127,7 +137,7 @@ export default function SiteFooter() {
                         rel="noopener noreferrer"
                         aria-label={`${isWhatsApp ? "Chat with us on WhatsApp" : s.label} (opens in a new tab)`}
                         title={isWhatsApp ? "Chat on WhatsApp" : s.label}
-                        className="flex h-11 w-11 items-center justify-center rounded-full border border-accent/50 text-accent transition hover:scale-110 hover:bg-accent hover:text-charcoal"
+                        className={`flex h-11 w-11 items-center justify-center rounded-full text-white shadow-lg shadow-black/30 transition hover:scale-110 hover:brightness-110 ${socialColors[s.label.toLowerCase()] ?? "bg-white/10"}`}
                       >
                         {icon}
                       </a>
@@ -150,7 +160,7 @@ export default function SiteFooter() {
 
         <nav aria-label="Our services">
           <FooterSection title="Our Services">
-            <ul className="list-disc space-y-2.5 pl-5 text-white/70 marker:text-accent">
+            <ul className="list-disc space-y-2.5 pl-5 text-white marker:text-accent">
               {footer.services.map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className={linkHover}>
@@ -164,7 +174,7 @@ export default function SiteFooter() {
 
         <nav aria-label="Useful links">
           <FooterSection title="Useful Links">
-            <ul className="list-disc space-y-2.5 pl-5 text-white/70 marker:text-accent">
+            <ul className="list-disc space-y-2.5 pl-5 text-white marker:text-accent">
               {footer.usefulLinks.map((l) => (
                 <li key={l.label}>
                   {l.href ? (
@@ -172,7 +182,7 @@ export default function SiteFooter() {
                       {l.label}
                     </a>
                   ) : (
-                    <span className="text-white/40">{l.label}</span>
+                    <span className="text-white">{l.label}</span>
                   )}
                 </li>
               ))}
@@ -182,7 +192,7 @@ export default function SiteFooter() {
 
         <div className="border-b border-white/10 py-6 sm:border-0 sm:py-0">
           <FooterHeading>Contact Information</FooterHeading>
-          <ul className="mt-4 space-y-3 text-white/80">
+          <ul className="mt-4 space-y-3 text-white">
             {contactRows.map((r) => (
               <li key={r.href} className="flex items-center gap-3">
                 <LineIcon path={r.icon} className="h-5 w-5 shrink-0 text-accent" />
