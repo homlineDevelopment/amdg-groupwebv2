@@ -31,7 +31,7 @@
             "Social media and marketing creatives",
             "Stationery and templates"
           ],
-          "image": "",
+          "image": "/images/services/graphic-design-and-brand-identity.webp",
           "enquiryType": "Media & Designs",
           "published": true
         },
@@ -46,7 +46,7 @@
             "Business cards and letterheads",
             "Final files in all formats"
           ],
-          "image": "",
+          "image": "/images/services/logo-and-corporate-identity.webp",
           "enquiryType": "Media & Designs",
           "published": true
         },
@@ -61,7 +61,7 @@
             "Event coverage",
             "Promotional video shoots"
           ],
-          "image": "",
+          "image": "/images/services/photography-and-videography.webp",
           "enquiryType": "Media & Designs",
           "published": true
         },
@@ -76,7 +76,7 @@
             "2D animation and explainers",
             "Colour correction and sound"
           ],
-          "image": "",
+          "image": "/images/services/video-editing-and-animation.webp",
           "enquiryType": "Media & Designs",
           "published": true
         },
@@ -91,7 +91,7 @@
             "Banners and signage",
             "Print coordination"
           ],
-          "image": "",
+          "image": "/images/services/printing-and-publishing.webp",
           "enquiryType": "Media & Designs",
           "published": true
         },
@@ -106,7 +106,7 @@
             "Reels and short-form video",
             "Copywriting"
           ],
-          "image": "",
+          "image": "/images/services/creative-content-production.webp",
           "enquiryType": "Media & Designs",
           "published": true
         },
@@ -121,7 +121,7 @@
             "Digital and social ad designs",
             "Campaign key visuals"
           ],
-          "image": "",
+          "image": "/images/services/advertising-design.webp",
           "enquiryType": "Promotions & Advertising",
           "published": true
         },
@@ -136,7 +136,7 @@
             "Clickable prototypes",
             "Design handover to developers"
           ],
-          "image": "",
+          "image": "/images/services/ui-ux-and-web-interface-design.webp",
           "enquiryType": "Media & Designs",
           "published": true
         },
@@ -151,7 +151,7 @@
             "Annual reports",
             "Proposal templates"
           ],
-          "image": "",
+          "image": "/images/services/corporate-profiles-and-presentations.webp",
           "enquiryType": "Media & Designs",
           "published": true
         },
@@ -166,7 +166,7 @@
             "Invitations and passes",
             "Event photo and video coverage"
           ],
-          "image": "",
+          "image": "/images/services/event-branding-and-creative-production.webp",
           "enquiryType": "Media & Designs",
           "published": true
         }
@@ -204,7 +204,7 @@
             "SEO-ready structure",
             "Hosting, domain and updates"
           ],
-          "image": "",
+          "image": "/images/services/website-design-and-development.webp",
           "enquiryType": "Web Development",
           "published": true
         },
@@ -219,7 +219,7 @@
             "App store publishing",
             "Maintenance and updates"
           ],
-          "image": "",
+          "image": "/images/services/mobile-app-development.webp",
           "enquiryType": "App Development",
           "published": true
         },
@@ -234,7 +234,7 @@
             "Billing, inventory and CRM tools",
             "Training and support"
           ],
-          "image": "",
+          "image": "/images/services/custom-software-development.webp",
           "enquiryType": "Software Development",
           "published": true
         },
@@ -249,7 +249,7 @@
             "Multi-user and role-based access",
             "Backups and scaling"
           ],
-          "image": "",
+          "image": "/images/services/saas-and-cloud-solutions.webp",
           "enquiryType": "Software Development",
           "published": true
         },
@@ -264,7 +264,7 @@
             "Admin dashboards",
             "Secure logins"
           ],
-          "image": "",
+          "image": "/images/services/web-applications-and-portals.webp",
           "enquiryType": "Web Development",
           "published": true
         },
@@ -279,7 +279,7 @@
             "Document and data processing",
             "AI integration into existing systems"
           ],
-          "image": "",
+          "image": "/images/services/ai-and-automation-solutions.webp",
           "enquiryType": "Software Development",
           "published": true
         },
@@ -294,7 +294,7 @@
             "Maintenance and troubleshooting",
             "On-call support"
           ],
-          "image": "",
+          "image": "/images/services/it-infrastructure-and-support.webp",
           "enquiryType": "Other Enquiries",
           "published": true
         },
@@ -309,7 +309,7 @@
             "Data protection and backups",
             "Security awareness guidance"
           ],
-          "image": "",
+          "image": "/images/services/cybersecurity-solutions.webp",
           "enquiryType": "Software Development",
           "published": true
         },
@@ -324,7 +324,7 @@
             "Performance tuning",
             "Backup and recovery"
           ],
-          "image": "",
+          "image": "/images/services/database-management.webp",
           "enquiryType": "Software Development",
           "published": true
         },
@@ -339,7 +339,7 @@
             "Third-party service integration",
             "Data sync between systems"
           ],
-          "image": "",
+          "image": "/images/services/api-and-system-integrations.webp",
           "enquiryType": "Software Development",
           "published": true
         },
@@ -354,7 +354,7 @@
             "System implementation",
             "Staff onboarding"
           ],
-          "image": "",
+          "image": "/images/services/digital-transformation.webp",
           "enquiryType": "Software Development",
           "published": true
         },
@@ -369,7 +369,7 @@
             "Vendor and tool selection",
             "Project guidance"
           ],
-          "image": "",
+          "image": "/images/services/technology-consulting.webp",
           "enquiryType": "Other Enquiries",
           "published": true
         }
@@ -406,7 +406,7 @@
             "Page management",
             "Monthly reports"
           ],
-          "image": "",
+          "image": "/images/services/social-media-management.webp",
           "enquiryType": "Digital Marketing",
           "published": true
         },
@@ -421,7 +421,7 @@
             "Audience targeting",
             "Budget and performance tracking"
           ],
-          "image": "",
+          "image": "/images/services/digital-advertising-campaigns.webp",
           "enquiryType": "Promotions & Advertising",
           "published": true
         },
@@ -436,7 +436,7 @@
             "On-page optimization",
             "Google Business Profile setup"
           ],
-          "image": "",
+          "image": "/images/services/search-engine-optimization-seo.webp",
           "enquiryType": "Digital Marketing",
           "published": true
         },
@@ -451,7 +451,7 @@
             "Ad copy",
             "Conversion tracking"
           ],
-          "image": "",
+          "image": "/images/services/search-engine-marketing-sem.webp",
           "enquiryType": "Digital Marketing",
           "published": true
         },
@@ -466,7 +466,7 @@
             "Creative testing",
             "Lead and sales campaigns"
           ],
-          "image": "",
+          "image": "/images/services/social-media-advertising.webp",
           "enquiryType": "Promotions & Advertising",
           "published": true
         },
@@ -481,7 +481,7 @@
             "Video and visual content",
             "Content strategy"
           ],
-          "image": "",
+          "image": "/images/services/content-marketing-and-branding.webp",
           "enquiryType": "Digital Marketing",
           "published": true
         },
@@ -496,7 +496,7 @@
             "Contact list management",
             "Campaign reports"
           ],
-          "image": "",
+          "image": "/images/services/email-and-whatsapp-marketing.webp",
           "enquiryType": "Digital Marketing",
           "published": true
         },
@@ -511,7 +511,7 @@
             "Collaboration management",
             "Result tracking"
           ],
-          "image": "",
+          "image": "/images/services/influencer-marketing.webp",
           "enquiryType": "Promotions & Advertising",
           "published": true
         },
@@ -526,7 +526,7 @@
             "Lead tracking",
             "Follow-up automation"
           ],
-          "image": "",
+          "image": "/images/services/lead-generation.webp",
           "enquiryType": "Digital Marketing",
           "published": true
         },
@@ -541,7 +541,7 @@
             "Review generation",
             "Brand mention tracking"
           ],
-          "image": "",
+          "image": "/images/services/online-reputation-management.webp",
           "enquiryType": "Digital Marketing",
           "published": true
         },
@@ -556,7 +556,7 @@
             "Channel and budget planning",
             "Ongoing consultation"
           ],
-          "image": "",
+          "image": "/images/services/marketing-strategy-and-consultancy.webp",
           "enquiryType": "Digital Marketing",
           "published": true
         },
@@ -571,7 +571,7 @@
             "Performance dashboards",
             "Optimization reports"
           ],
-          "image": "",
+          "image": "/images/services/analytics-and-performance-marketing.webp",
           "enquiryType": "Digital Marketing",
           "published": true
         }
