@@ -29,21 +29,21 @@ export default function SocialIcon({
   if (key === "instagram") {
     const paint = brandGradient ? "url(#instagram-brand-gradient)" : "currentColor";
     return (
-      <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke={paint} strokeWidth="2">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke={paint} strokeWidth={brandGradient ? 2.4 : 2}>
         {brandGradient && (
           <defs>
-            <radialGradient id="instagram-brand-gradient" cx="0.3" cy="1.07" r="1.3">
-              <stop offset="0" stopColor="#fdf497" />
-              <stop offset="0.1" stopColor="#fdf497" />
-              <stop offset="0.45" stopColor="#fd5949" />
-              <stop offset="0.6" stopColor="#d6249f" />
-              <stop offset="0.9" stopColor="#285aeb" />
-            </radialGradient>
+            {/* One continuous top-to-bottom gradient across the whole symbol, like the official icon. */}
+            <linearGradient id="instagram-brand-gradient" gradientUnits="userSpaceOnUse" x1="12" y1="1.5" x2="12" y2="22.5">
+              <stop offset="0" stopColor="#7a2ec0" />
+              <stop offset="0.45" stopColor="#c2177a" />
+              <stop offset="0.75" stopColor="#d9534a" />
+              <stop offset="1" stopColor="#f0a53b" />
+            </linearGradient>
           </defs>
         )}
-        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-        <circle cx="12" cy="12" r="4.3" />
-        <circle cx="17.6" cy="6.4" r="1.1" fill={paint} stroke="none" />
+        <rect x="2.7" y="2.7" width="18.6" height="18.6" rx="5.6" />
+        <circle cx="12" cy="12" r="4.4" />
+        <circle cx="17.5" cy="6.5" r={brandGradient ? 1.45 : 1.1} fill={paint} stroke="none" />
       </svg>
     );
   }
