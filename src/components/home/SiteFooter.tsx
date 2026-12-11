@@ -177,17 +177,27 @@ export default function SiteFooter() {
         <InfoCard icon={<AnimatedPin />} title="Address" as="address" lines={footer.address} />
         <InfoCard icon={<AnimatedBadge />} title="Registration" lines={footer.registration} />
       </div>
-      <div className="border-t border-white/10 px-4 py-5 text-sm text-white/50 sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-          <p>{footer.copyright}</p>
-          <p className="flex gap-5">
-            <Link href="/privacy" className={linkHover}>
-              Privacy Policy
-            </Link>
+      {/* data-no-appear: this bar is the last thing on the page, so it can never scroll far
+          enough to trigger the text fade-in (TextAppear) and would stay invisible. */}
+      <div data-no-appear className="border-t border-white/10 px-4 py-5 text-sm text-white/50 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          {/* Brand – Powered By (same layout as the HOMline footer bar) */}
+          <p>
+            <span className="font-bold text-white">{brand.name}</span>
+            <span aria-hidden="true" className="mx-2.5">
+              –
+            </span>
+            <span>{brand.poweredBy}</span>
+          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="/terms" className={linkHover}>
               Terms &amp; Conditions
             </Link>
-          </p>
+            <Link href="/privacy" className={linkHover}>
+              Privacy Policy
+            </Link>
+            <p>{footer.copyright}</p>
+          </div>
         </div>
       </div>
     </footer>
