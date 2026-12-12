@@ -8,6 +8,8 @@ The public website and admin panel for **AMDG MEDIA & TECHNOLOGIES** (powered by
 - **Hosting:** Vercel. There's no database: admin content and uploads are kept in **Vercel Blob**, or the GitHub repo, or local files (see [Where data is stored](#where-data-is-stored)).
 - **Forms:** enquiries and internship applications open the visitor's **WhatsApp or email app**, pre-filled. Nothing is stored on the server.
 
+> **New to the project?** Read [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md) first. It records the architecture, the external services, and every email address and contact channel the site uses. [docs/PROJECT_DOC_TEMPLATE.md](docs/PROJECT_DOC_TEMPLATE.md) is the template for the same document in other AMDG repositories.
+
 > **Note:** this project uses a recent Next.js with breaking changes from older versions. For example, `src/proxy.ts` replaces `middleware.ts`, and pages use `"use cache"` / `updateTag` for caching. Before changing framework-level code, read the guides in `node_modules/next/dist/docs/` (see `AGENTS.md`).
 
 ---
