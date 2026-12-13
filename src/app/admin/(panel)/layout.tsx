@@ -34,7 +34,13 @@ async function Shell({ children }: { children: React.ReactNode }) {
   const groups: Array<{ title: string; items: NavItem[] }> = admin.mustChangePassword
     ? [{ title: "Account", items: [{ href: "/admin/account", label: "My account" }] }]
     : [
-        { title: "Overview", items: [{ href: "/admin", label: "Dashboard" }] },
+        {
+          title: "Overview",
+          items: [
+            { href: "/admin", label: "Dashboard" },
+            { href: "/admin/visits", label: "Visitor counter" },
+          ],
+        },
         {
           title: "Website flashcards",
           items: [

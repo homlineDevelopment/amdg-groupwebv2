@@ -63,7 +63,7 @@ This file is for **future developers and maintainers**. It records the architect
 | Service | What it is used for | Where it's configured | Cost / notes |
 |---|---|---|---|
 | **Vercel** | Hosting, builds, deploy on push to `main` | Vercel project connected to the GitHub repo | Check the plan: private organisation repos may need a paid Vercel plan |
-| **Vercel Blob** | Admin-edited content, admin accounts, activity log and uploaded images | Vercel → Project → Storage. Creates `BLOB_READ_WRITE_TOKEN`. The store must be **Private**. | Images are served to the public through `/media/<name>` |
+| **Vercel Blob** | Admin-edited content, admin accounts, activity log, uploaded images and the visitor counter (daily page-view totals in `analytics/visits-YYYY-MM.json`) | Vercel → Project → Storage. Creates `BLOB_READ_WRITE_TOKEN`. The store must be **Private**. | Images are served to the public through `/media/<name>` |
 | **GitHub** | Source code. Optional storage mode (admin saves become commits) | `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH` (only if Blob is not connected) | Repository **must be private** |
 | **WhatsApp click-to-chat** (`wa.me`) | Sends enquiries and internship applications | Numbers in `src/data/home.ts` (`brand`) | No account or API. It opens the visitor's WhatsApp. |
 | **`mailto:` links** | Email version of the same forms | Address in `src/data/home.ts` (`brand.email`) | No account or API. It opens the visitor's email app. |
@@ -130,6 +130,7 @@ If a secret is ever committed or pasted anywhere public, **revoke and replace it
 | Home, About, Contact and Internships page text | `src/data/home.ts`, `about.ts`, `contactPage.ts`, `internships.ts` |
 | Divisions, services, portfolio projects, internship courses | The admin panel at `/admin` (not the files) |
 | Enquiry pop-up: on or off, title, message, button | The admin panel at `/admin/enquiry-popup` (`enquiryPopup` in `content/site.json`) |
+| Visitor counter (page views today, week, month, year) | The admin panel at `/admin/visits`. Counted by `/api/visit` (`src/lib/analytics.ts`). Needs Vercel Blob: GitHub-only mode can't count, because each save would be a commit. Only daily totals are stored, no IP address, cookie or page. Visitors with Do Not Track on are not counted. |
 | Theme colours | `@theme` block in `src/app/globals.css` (orange accent `#f28c28`) |
 | Add or remove an admin | `/admin/users` (Super Admin only) |
 | Lost admin access | `npm run admin:reset -- email@example.com` |

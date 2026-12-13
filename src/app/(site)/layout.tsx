@@ -8,6 +8,7 @@ import EnquiryPopup from "@/components/EnquiryPopup";
 import ModalProvider from "@/components/ModalProvider";
 import ScrollMotion from "@/components/ScrollMotion";
 import TextAppear from "@/components/TextAppear";
+import VisitCounter from "@/components/VisitCounter";
 import { getEnquiryPopup } from "@/lib/content";
 import { siteData } from "@/lib/site-data";
 
@@ -28,6 +29,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter />
+      <VisitCounter />
       {popup.enabled && (
         <EnquiryPopup title={popup.title} message={popup.message} buttonLabel={popup.buttonLabel || "Send an enquiry"} />
       )}
