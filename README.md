@@ -209,7 +209,9 @@ Set these in **Vercel → Project → Settings → Environment Variables**. For 
 ---
 
 ## Deployment
-
-1. Push to `main`. Vercel builds and deploys automatically.
-2. In Vercel, connect a **Private** Blob store (Storage → Blob) and set the environment variables above.
-3. After the first deploy, sign in at `/admin` with `ADMIN_EMAIL` / `ADMIN_PASSWORD` and change the password.
+1. Before push remember to make repo public.
+2. Push to `main`. Vercel builds and deploys automatically.
+3. In Vercel, connect a **Private** Blob store (Storage → Blob) and set the environment variables above.
+4. After the first deploy, sign in at `/admin` with `ADMIN_EMAIL` / `ADMIN_PASSWORD` and change the password.
+5. After push make repo private
+6. 
