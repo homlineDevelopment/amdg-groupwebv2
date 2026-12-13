@@ -4,7 +4,9 @@
  * Headings, dots, bullets, icons and link hovers use the theme orange; link
  * text is white. Social icons use each network's own brand colour. On
  * phones, Our Services and Useful Links collapse into tap-to-expand sections
- * (FooterSection); the rest is always shown.
+ * (FooterSection); the rest is always shown. On phones, Address, Follow Us and
+ * Registration stack centred without card borders, and Follow Us sits between
+ * Address and Registration.
  * Layout: brand / services / links / contact in columns, then Address and
  * Registration as a row of two cards, then the copyright bar.
  */
@@ -32,6 +34,32 @@ const socialColors: Record<string, string> = {
   facebook: "text-[#1877f2]",
   youtube: "text-[#ff0000]",
 };
+
+/** Follow Us icons. On phones (`tile`) each sits on a rounded tile. */
+function SocialLinks({ tile = false, className = "" }: { tile?: boolean; className?: string }) {
+  const social = footer.social.filter((s) => s.href);
+  return (
+    <ul className={`flex flex-wrap gap-2 ${className}`}>
+      {social.map((s) => {
+        const isWhatsApp = s.label.toLowerCase() === "whatsapp";
+        return (
+          <li key={s.label}>
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${isWhatsApp ? "Chat with us on WhatsApp" : s.label} (opens in a new tab)`}
+              title={isWhatsApp ? "Chat on WhatsApp" : s.label}
+              className={`flex items-center justify-center transition hover:scale-115 hover:brightness-125 ${tile ? "h-9 w-9 rounded-xl bg-white/5 ring-1 ring-white/10 sm:h-11 sm:w-11" : "h-11 w-11"} ${socialColors[s.label.toLowerCase()] ?? "text-accent"}`}
+            >
+              <SocialIcon label={s.label} className={tile ? "h-6 w-6 sm:h-8 sm:w-8" : "h-8 w-8"} brandGradient gradientId={tile ? "instagram-gradient-tile" : "instagram-gradient-desktop"} />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 /** Map pin that drops onto the spot, with a ripple where it lands (CSS in globals.css). */
 function AnimatedPin() {
@@ -73,9 +101,9 @@ function InfoCard({
   link?: { href: string; label: string };
 }) {
   const iconBox =
-    "relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-accent/10 text-accent ring-1 ring-accent/30";
+    "relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-accent/10 text-accent ring-1 ring-accent/30 sm:h-12 sm:w-12";
   return (
-    <div className="group flex gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-accent/40 max-sm:flex-col max-sm:items-center max-sm:text-center sm:p-7">
+    <div className="group flex gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-accent/40 max-sm:flex-col max-sm:items-center max-sm:gap-2 max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:px-0 max-sm:py-3 max-sm:text-center sm:p-7">
       {link ? (
         <a
           href={link.href}
@@ -92,7 +120,7 @@ function InfoCard({
       )}
       <div>
         <FooterHeading center>{title}</FooterHeading>
-        <Tag className="mt-3 leading-relaxed text-white/70 not-italic">
+        <Tag className="mt-2 text-sm leading-relaxed text-white/70 not-italic sm:mt-3 sm:text-base">
           {lines.map((line) => (
             <span key={line} className="block">
               {line}
@@ -111,7 +139,6 @@ const contactRows = [
 ];
 
 export default function SiteFooter() {
-  const social = footer.social.filter((s) => s.href);
   return (
     <footer className="border-t border-white/10 bg-[#111111] text-white">
       <div className="mx-auto grid max-w-7xl px-4 pt-14 pb-8 sm:grid-cols-2 sm:gap-10 sm:px-6 sm:pt-16 sm:pb-12 lg:grid-cols-[1.4fr_1fr_1.2fr_1.4fr]">
@@ -125,45 +152,17 @@ export default function SiteFooter() {
           </div>
           <p className="mt-4 text-white/80">{brand.footerTagline}</p>
 
-          <div className="mt-8">
+          {/* Desktop only: on phones Follow Us sits between Address and Registration. */}
+          <div className="mt-8 max-sm:hidden">
             <FooterHeading>Follow Us</FooterHeading>
-            <ul className="mt-3 -ml-1.5 flex flex-wrap gap-2">
-              {social.map((s) => {
-                const icon = <SocialIcon label={s.label} className="h-8 w-8" brandGradient />;
-                const isWhatsApp = s.label.toLowerCase() === "whatsapp";
-                return (
-                  <li key={s.label}>
-                    {icon ? (
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${isWhatsApp ? "Chat with us on WhatsApp" : s.label} (opens in a new tab)`}
-                        title={isWhatsApp ? "Chat on WhatsApp" : s.label}
-                        className={`flex h-11 w-11 items-center justify-center transition hover:scale-115 hover:brightness-125 ${socialColors[s.label.toLowerCase()] ?? "text-accent"}`}
-                      >
-                        {icon}
-                      </a>
-                    ) : (
-                      <a
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block rounded-full border border-white/15 px-4 py-1.5 text-sm text-white/75 transition hover:border-accent hover:text-accent"
-                      >
-                        {s.label}
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+            <SocialLinks className="mt-3 -ml-1.5" />
           </div>
         </div>
 
         <nav aria-label="Our services">
           <FooterSection title="Our Services">
-            <ul className="list-disc space-y-2.5 pl-5 text-white marker:text-accent">
+            {/* data-no-appear: collapsed on phones, so TextAppear's fade-in would never fire. */}
+            <ul data-no-appear className="list-disc space-y-2.5 pl-5 text-white marker:text-accent">
               {footer.services.map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className={linkHover}>
@@ -177,7 +176,7 @@ export default function SiteFooter() {
 
         <nav aria-label="Useful links">
           <FooterSection title="Useful Links">
-            <ul className="list-disc space-y-2.5 pl-5 text-white marker:text-accent">
+            <ul data-no-appear className="list-disc space-y-2.5 pl-5 text-white marker:text-accent">
               {footer.usefulLinks.map((l) => (
                 <li key={l.label}>
                   {l.href ? (
@@ -221,12 +220,15 @@ export default function SiteFooter() {
           lines={footer.address}
           link={{ href: mapsSearchUrl(contactPage.mapQuery), label: "Open our address in Google Maps" }}
         />
+        <div className="sm:hidden">
+          <SocialLinks tile className="justify-center" />
+        </div>
         <InfoCard icon={<AnimatedBadge />} title="Registration" lines={footer.registration} />
       </div>
       {/* data-no-appear: this bar is the last thing on the page, so it can never scroll far
           enough to trigger the text fade-in (TextAppear) and would stay invisible. */}
       <div data-no-appear className="border-t border-white/10 px-4 py-5 text-sm text-white/50 sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
           {/* Brand – Powered By (same layout as the HOMline footer bar) */}
           <p>
             <span className="font-bold text-white">{brand.name}</span>
@@ -235,7 +237,7 @@ export default function SiteFooter() {
             </span>
             <span>{brand.poweredBy}</span>
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             <Link href="/terms" className={linkHover}>
               Terms &amp; Conditions
             </Link>

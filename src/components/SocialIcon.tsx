@@ -19,21 +19,24 @@ export default function SocialIcon({
   label,
   className = "h-5 w-5",
   brandGradient = false,
+  gradientId = "instagram-brand-gradient",
 }: {
   label: string;
   className?: string;
   /** Instagram only: draw the symbol in Instagram's own yellow-pink-purple gradient instead of currentColor. */
   brandGradient?: boolean;
+  /** SVG ids are page-wide: pass a unique one when the icon is rendered more than once. */
+  gradientId?: string;
 }) {
   const key = label.trim().toLowerCase();
   if (key === "instagram") {
-    const paint = brandGradient ? "url(#instagram-brand-gradient)" : "currentColor";
+    const paint = brandGradient ? `url(#${gradientId})` : "currentColor";
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="none" stroke={paint} strokeWidth={brandGradient ? 2.4 : 2}>
         {brandGradient && (
           <defs>
             {/* One continuous top-to-bottom gradient across the whole symbol, like the official icon. */}
-            <linearGradient id="instagram-brand-gradient" gradientUnits="userSpaceOnUse" x1="12" y1="1.5" x2="12" y2="22.5">
+            <linearGradient id={gradientId}gradientUnits="userSpaceOnUse" x1="12" y1="1.5" x2="12" y2="22.5">
               <stop offset="0" stopColor="#7a2ec0" />
               <stop offset="0.45" stopColor="#c2177a" />
               <stop offset="0.75" stopColor="#d9534a" />
