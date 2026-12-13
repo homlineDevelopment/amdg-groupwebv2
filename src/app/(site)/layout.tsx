@@ -4,12 +4,15 @@
  */
 import SiteFooter from "@/components/home/SiteFooter";
 import SiteHeader from "@/components/home/SiteHeader";
+import EnquiryPopup from "@/components/EnquiryPopup";
 import ModalProvider from "@/components/ModalProvider";
 import ScrollMotion from "@/components/ScrollMotion";
 import TextAppear from "@/components/TextAppear";
+import { getEnquiryPopup } from "@/lib/content";
 import { siteData } from "@/lib/site-data";
 
-export default function SiteLayout({ children }: LayoutProps<"/">) {
+export default async function SiteLayout({ children }: LayoutProps<"/">) {
+  const popup = await getEnquiryPopup();
   return (
     <ModalProvider email={siteData.settings.email} enquiryTypes={siteData.settings.enquiryTypes}>
       <a
@@ -25,6 +28,9 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter />
+      {popup.enabled && (
+        <EnquiryPopup title={popup.title} message={popup.message} buttonLabel={popup.buttonLabel || "Send an enquiry"} />
+      )}
     </ModalProvider>
   );
 }

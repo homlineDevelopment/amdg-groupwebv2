@@ -64,10 +64,19 @@ export interface DepartmentItem {
   published: boolean;
 }
 
+/** Pop-up card on the public site that invites visitors to send an enquiry. Off until an admin enables it. */
+export interface EnquiryPopup {
+  enabled: boolean;
+  title: string;
+  message: string;
+  buttonLabel: string;
+}
+
 export interface SiteContent {
   divisions: DivisionItem[];
   projects: ProjectItem[];
   departments: DepartmentItem[];
+  enquiryPopup: EnquiryPopup;
 }
 
 export const ENQUIRY_OPTIONS = [

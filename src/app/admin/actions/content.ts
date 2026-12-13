@@ -333,3 +333,28 @@ export async function moveItem(fd: FormData) {
   });
   if (res.error) throw new StaleContentError();
 }
+
+/* ======================= Enquiry pop-up ======================= */
+
+export async function saveEnquiryPopup(_prev: FormState, fd: FormData): Promise<FormState> {
+  const admin = await requireAdmin();
+  const enabled = fdBool(fd, "enabled");
+  const popup = {
+    enabled,
+    title: fdString(fd, "title", 120),
+    message: fdString(fd, "message", 400),
+    buttonLabel: fdString(fd, "buttonLabel", 40),
+  };
+  const values = fdValues(fd);
+  const fieldErrors: Record<string, string> = {};
+  if (enabled && popup.title.length < 2) fieldErrors.title = "Enter a title to show the pop-up.";
+  if (enabled && popup.message.length < 2) fieldErrors.message = "Enter a message to show the pop-up.";
+  if (Object.keys(fieldErrors).length) return { fieldErrors, values };
+
+  const result = await mutate(admin, `${enabled ? "Turned on" : "Turned off"} the enquiry pop-up`, (c) => {
+    // Replace, not Object.assign: the default object is shared with emptyContent.
+    c.enquiryPopup = popup;
+  });
+  if (result.fieldErrors || result.error) return { ...result, values };
+  return { ok: true, message: `Pop-up ${enabled ? "is on" : "is off"}.${savedNote}`, values };
+}

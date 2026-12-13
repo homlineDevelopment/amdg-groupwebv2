@@ -22,7 +22,12 @@ import { blobMode, readJson } from "@/lib/store";
 export const CONTENT_TAG = "site-content";
 export const CONTENT_FILE = "content/site.json";
 
-export const emptyContent: SiteContent = { divisions: [], projects: [], departments: [] };
+export const emptyContent: SiteContent = {
+  divisions: [],
+  projects: [],
+  departments: [],
+  enquiryPopup: { enabled: false, title: "", message: "", buttonLabel: "" },
+};
 
 const contentPath = path.join(process.cwd(), "content", "site.json");
 
@@ -120,6 +125,11 @@ export async function getPublicDepartments(): Promise<Department[]> {
   return content.departments
     .filter((d) => d.published)
     .map((d) => ({ id: d.slug, name: d.name, summary: d.summary, learn: d.learn, eligibility: d.eligibility, skills: d.skills, image: d.image || undefined }));
+}
+
+/** The enquiry pop-up settings; `enabled` false means the site shows nothing. */
+export async function getEnquiryPopup(): Promise<SiteContent["enquiryPopup"]> {
+  return (await readBundledContent()).enquiryPopup;
 }
 
 export interface PublicWorks {

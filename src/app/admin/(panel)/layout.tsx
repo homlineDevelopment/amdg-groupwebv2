@@ -45,6 +45,10 @@ async function Shell({ children }: { children: React.ReactNode }) {
           ],
         },
         {
+          title: "Website pop-up",
+          items: [{ href: "/admin/enquiry-popup", label: "Enquiry pop-up" }],
+        },
+        {
           title: "Security",
           items: [
             ...(admin.role === "SUPER_ADMIN"
