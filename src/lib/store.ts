@@ -18,7 +18,7 @@ import "server-only";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
+import { BlobNotFoundError, BlobPreconditionFailedError, get, head, put } from "@vercel/blob";
 
 const TOKEN = process.env.GITHUB_TOKEN;
 const REPO = process.env.GITHUB_REPO; // "owner/name"
@@ -71,9 +71,17 @@ const UNVERSIONED = "unversioned";
 
 /** Reads a private blob, or null when it doesn't exist. Always the latest copy (no CDN cache). */
 async function blobRead(pathname: string): Promise<{ data: Buffer; etag: string } | null> {
+  // The version comes from head(): the ETag get() returns in its headers is not the one Blob
+  // checks on write (ifMatch), so using it made every save look stale. Read the version first:
+  // a write in between leaves the data newer than its version, so the next save is refused, not lost.
+  const meta = await head(pathname).catch((e: unknown) => {
+    if (e instanceof BlobNotFoundError) return null;
+    throw e;
+  });
+  if (!meta) return null;
   const res = await get(pathname, { access: "private", useCache: false });
   if (!res || res.statusCode !== 200) return null;
-  return { data: Buffer.from(await new Response(res.stream).arrayBuffer()), etag: res.blob.etag };
+  return { data: Buffer.from(await new Response(res.stream).arrayBuffer()), etag: meta.etag };
 }
 
 /**
