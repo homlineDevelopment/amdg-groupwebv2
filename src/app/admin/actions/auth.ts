@@ -79,6 +79,11 @@ export async function changePassword(_prev: FormState, fd: FormData): Promise<Fo
   } catch (e) {
     return { error: e instanceof StaleContentError ? e.message : "Couldn't save the new password. Please try again." };
   }
+  // Read the file back: never report success for a change that didn't stick.
+  const saved = (await readUsers()).data.users.find((u) => u.id === admin.id);
+  if (!saved || saved.passwordHash !== user.passwordHash || saved.sessionVersion !== user.sessionVersion) {
+    return { error: "The new password wasn't saved. Please try again." };
+  }
   await createSession(user); // keep this device signed in
   await logActivity(admin, "Changed password");
   revalidatePath("/admin", "layout");

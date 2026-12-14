@@ -63,6 +63,12 @@ const local = (p: string) => path.join(/*turbopackIgnore: true*/ process.cwd(), 
 
 /* ---------------- Vercel Blob ---------------- */
 
+/**
+ * Version marker for a blob that exists but came back without an ETag. It must not be
+ * confused with "" (not found yet): a blob that exists is overwritten, without the check.
+ */
+const UNVERSIONED = "unversioned";
+
 /** Reads a private blob, or null when it doesn't exist. Always the latest copy (no CDN cache). */
 async function blobRead(pathname: string): Promise<{ data: Buffer; etag: string } | null> {
   const res = await get(pathname, { access: "private", useCache: false });
@@ -80,7 +86,7 @@ async function blobWrite(pathname: string, body: string | Buffer, contentType: s
       access: "private",
       contentType,
       addRandomSuffix: false,
-      ...(etag === null ? { allowOverwrite: true } : etag ? { ifMatch: etag } : { allowOverwrite: false }),
+      ...(etag === null || etag === UNVERSIONED ? { allowOverwrite: true } : etag ? { ifMatch: etag } : { allowOverwrite: false }),
     });
   } catch (e) {
     if (e instanceof BlobPreconditionFailedError) throw new StaleContentError();
@@ -94,7 +100,7 @@ async function blobWrite(pathname: string, body: string | Buffer, contentType: s
 export async function readJson<T>(filePath: string, fallback: T): Promise<{ data: T; sha: string }> {
   if (blobMode) {
     const found = await blobRead(filePath);
-    if (found) return { data: JSON.parse(found.data.toString("utf8")) as T, sha: found.etag };
+    if (found) return { data: JSON.parse(found.data.toString("utf8")) as T, sha: found.etag || UNVERSIONED };
     // Not in Blob yet: start from the copy bundled with the deployment (e.g. content/site.json).
     try {
       return { data: JSON.parse(await readFile(local(filePath), "utf8")) as T, sha: "" };
