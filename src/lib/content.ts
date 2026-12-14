@@ -132,16 +132,18 @@ export interface PublicStaff {
   id: string;
   name: string;
   designation: string;
-  bio: string;
   image: string;
 }
 
-/** Published staff members, in the order the admin set. */
+/**
+ * Published staff members, in the order the admin set. Only the public fields are
+ * returned, so personal details never reach the page.
+ */
 export async function getPublicStaff(): Promise<PublicStaff[]> {
   const content = await readBundledContent();
   return content.staff
     .filter((s) => s.published)
-    .map((s) => ({ id: s.id, name: s.name, designation: s.designation, bio: s.bio, image: s.image }));
+    .map((s) => ({ id: s.id, name: s.name, designation: s.designation, image: s.image }));
 }
 
 /** The enquiry pop-up settings; `enabled` false means the site shows nothing. */

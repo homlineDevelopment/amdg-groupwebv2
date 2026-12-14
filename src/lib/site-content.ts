@@ -72,14 +72,21 @@ export interface EnquiryPopup {
   buttonLabel: string;
 }
 
-/** A staff member shown in "Our Team" on the About page. */
+/**
+ * A staff member. Only name, designation and photo appear on the website ("Our Team");
+ * the personal details are kept for admins only.
+ */
 export interface StaffItem {
   id: string;
   name: string;
   designation: string;
-  bio: string;
   /** Photo. Optional. */
   image: string;
+  address: string;
+  /** YYYY-MM-DD, or empty. */
+  dateOfBirth: string;
+  phone: string;
+  email: string;
   published: boolean;
 }
 

@@ -217,7 +217,6 @@ export default async function AboutPage() {
                   <div className="p-6">
                     <h3 className="text-xl font-bold">{s.name}</h3>
                     <p className="mt-1 text-sm font-semibold text-accent">{s.designation}</p>
-                    {s.bio && <p className="mt-3 leading-relaxed text-white/70">{s.bio}</p>}
                   </div>
                 </li>
               ))}

@@ -295,17 +295,23 @@ export async function saveStaff(_prev: FormState, fd: FormData): Promise<FormSta
   const values = fdValues(fd);
   const name = fdString(fd, "name", 120);
   const designation = fdString(fd, "designation", 120);
-  const bio = fdString(fd, "bio", 1000);
+  const address = fdString(fd, "address", 300);
+  const dateOfBirth = fdString(fd, "dateOfBirth", 10);
+  const phone = fdString(fd, "phone", 30);
+  const email = fdString(fd, "email", 254).toLowerCase();
   const image = mediaUrls(fd, "image");
   const fieldErrors: Record<string, string> = {};
   if (name.length < 2) fieldErrors.name = "Enter the staff member's name.";
   if (designation.length < 2) fieldErrors.designation = "Enter their designation, e.g. Web Developer.";
+  if (dateOfBirth && !/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth)) fieldErrors.dateOfBirth = "Enter a valid date.";
+  if (phone && !/^[+\d\s()-]{6,30}$/.test(phone)) fieldErrors.phone = "Enter a valid phone number.";
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldErrors.email = "Enter a valid email address.";
   if (image === null) fieldErrors.image = "That image isn't valid. Upload it again.";
   if (Object.keys(fieldErrors).length) return { fieldErrors, values };
 
   const newId = randomUUID();
   const result = await mutate(admin, `${id ? "Updated" : "Added"} staff member “${name}”`, (c) => {
-    const fields = { name, designation, bio, image: image![0] ?? "", published: fdBool(fd, "published") };
+    const fields = { name, designation, image: image![0] ?? "", address, dateOfBirth, phone, email, published: fdBool(fd, "published") };
     if (id) {
       const s = c.staff.find((x) => x.id === id);
       if (!s) return { name: "This staff member no longer exists." };

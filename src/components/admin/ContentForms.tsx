@@ -150,8 +150,15 @@ export function StaffForm({ staff }: { staff?: StaffItem }) {
           <Field name="name" label="Full name" defaultValue={staff?.name} required />
           <Field name="designation" label="Designation" defaultValue={staff?.designation} required placeholder="Web Developer" />
         </div>
-        <TextArea name="bio" label="About (optional)" defaultValue={staff?.bio} rows={4} hint="A short introduction shown on the About page." />
-        <MediaInput name="image" label="Photo (optional)" initial={staff?.image ? [staff.image] : []} hint="A square or portrait photo works best. JPG, PNG, WebP, AVIF or GIF, up to 4 MB." />
+        <MediaInput name="image" label="Photo (optional)" initial={staff?.image ? [staff.image] : []} hint="Shown on the About page. A square or portrait photo works best. JPG, PNG, WebP, AVIF or GIF, up to 4 MB." />
+      </Section>
+      <Section title="Personal details (admin only, not shown on the website)">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field name="dateOfBirth" label="Date of birth" type="date" defaultValue={staff?.dateOfBirth} />
+          <Field name="phone" label="Phone" type="tel" defaultValue={staff?.phone} />
+          <Field name="email" label="Email" type="email" defaultValue={staff?.email} />
+        </div>
+        <TextArea name="address" label="Address" defaultValue={staff?.address} rows={3} />
       </Section>
       <CheckboxField name="published" label="Show on website" defaultChecked={staff?.published ?? false} hint="Only staff with this ticked appear on the About page. Everyone else stays hidden." />
       <SubmitButton>{staff ? "Save changes" : "Add staff member"}</SubmitButton>
