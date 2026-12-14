@@ -86,7 +86,8 @@ async function blobWrite(pathname: string, body: string | Buffer, contentType: s
       access: "private",
       contentType,
       addRandomSuffix: false,
-      ...(etag === null || etag === UNVERSIONED ? { allowOverwrite: true } : etag ? { ifMatch: etag } : { allowOverwrite: false }),
+      // An existing blob must be overwritable: allowOverwrite defaults to false, so ifMatch alone is refused.
+      ...(etag === null || etag === UNVERSIONED ? { allowOverwrite: true } : etag ? { allowOverwrite: true, ifMatch: etag } : { allowOverwrite: false }),
     });
   } catch (e) {
     if (e instanceof BlobPreconditionFailedError) throw new StaleContentError();
