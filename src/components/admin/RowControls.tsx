@@ -5,7 +5,7 @@
 import { moveItem, togglePublished } from "@/app/admin/actions/content";
 import { btn } from "./ui";
 
-type Kind = "division" | "service" | "project" | "department";
+type Kind = "division" | "service" | "project" | "department" | "staff";
 
 export function PublishToggle({ kind, id, published, label }: { kind: Kind; id: string; published: boolean; label: string }) {
   return (

@@ -26,6 +26,7 @@ export const emptyContent: SiteContent = {
   divisions: [],
   projects: [],
   departments: [],
+  staff: [],
   enquiryPopup: { enabled: false, title: "", message: "", buttonLabel: "" },
 };
 
@@ -125,6 +126,22 @@ export async function getPublicDepartments(): Promise<Department[]> {
   return content.departments
     .filter((d) => d.published)
     .map((d) => ({ id: d.slug, name: d.name, summary: d.summary, learn: d.learn, eligibility: d.eligibility, skills: d.skills, image: d.image || undefined }));
+}
+
+export interface PublicStaff {
+  id: string;
+  name: string;
+  designation: string;
+  bio: string;
+  image: string;
+}
+
+/** Published staff members, in the order the admin set. */
+export async function getPublicStaff(): Promise<PublicStaff[]> {
+  const content = await readBundledContent();
+  return content.staff
+    .filter((s) => s.published)
+    .map((s) => ({ id: s.id, name: s.name, designation: s.designation, bio: s.bio, image: s.image }));
 }
 
 /** The enquiry pop-up settings; `enabled` false means the site shows nothing. */

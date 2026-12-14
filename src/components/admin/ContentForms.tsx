@@ -1,7 +1,7 @@
 "use client";
 /** Create/edit forms for divisions, services (flashcards), projects and internship courses. */
-import { saveDepartment, saveDivision, saveProject, saveService } from "@/app/admin/actions/content";
-import { ENQUIRY_OPTIONS, type DepartmentItem, type DivisionItem, type ProjectItem, type ServiceItem } from "@/lib/site-content";
+import { saveDepartment, saveDivision, saveProject, saveService, saveStaff } from "@/app/admin/actions/content";
+import { ENQUIRY_OPTIONS, type DepartmentItem, type DivisionItem, type ProjectItem, type ServiceItem, type StaffItem } from "@/lib/site-content";
 import { AdminForm, CheckboxField, Field, SelectField, SubmitButton, TextArea } from "./FormKit";
 import MediaInput from "./MediaInput";
 
@@ -137,6 +137,24 @@ export function DepartmentForm({ department }: { department?: DepartmentItem }) 
       </Section>
       <CheckboxField name="published" label="Published (open for applications)" defaultChecked={department?.published ?? true} />
       <SubmitButton>{department ? "Save changes" : "Create course"}</SubmitButton>
+    </AdminForm>
+  );
+}
+
+export function StaffForm({ staff }: { staff?: StaffItem }) {
+  return (
+    <AdminForm action={saveStaff}>
+      {staff && <input type="hidden" name="id" value={staff.id} />}
+      <Section title="Staff member">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field name="name" label="Full name" defaultValue={staff?.name} required />
+          <Field name="designation" label="Designation" defaultValue={staff?.designation} required placeholder="Web Developer" />
+        </div>
+        <TextArea name="bio" label="About (optional)" defaultValue={staff?.bio} rows={4} hint="A short introduction shown on the About page." />
+        <MediaInput name="image" label="Photo (optional)" initial={staff?.image ? [staff.image] : []} hint="A square or portrait photo works best. JPG, PNG, WebP, AVIF or GIF, up to 4 MB." />
+      </Section>
+      <CheckboxField name="published" label="Published" defaultChecked={staff?.published ?? true} hint="Hidden staff members don't appear on the website." />
+      <SubmitButton>{staff ? "Save changes" : "Add staff member"}</SubmitButton>
     </AdminForm>
   );
 }

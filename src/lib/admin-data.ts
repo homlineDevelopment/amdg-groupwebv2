@@ -6,7 +6,7 @@ import { blobMode, githubMode, readJson } from "@/lib/store";
 
 export async function getAdminContent(): Promise<SiteContent> {
   const { data } = await readJson<SiteContent>(CONTENT_FILE, emptyContent);
-  return { ...emptyContent, ...data };
+  return { ...emptyContent, ...data, staff: data.staff ?? [] };
 }
 
 export const publishNote = blobMode

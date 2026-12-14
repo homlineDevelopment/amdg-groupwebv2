@@ -12,6 +12,7 @@ import ScrollText from "@/components/ScrollText";
 import FlashRail from "@/components/home/FlashRail";
 import { aboutPage as a } from "@/data/about";
 import { brand } from "@/data/home";
+import { getPublicStaff } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Us | AMDG MEDIA & TECHNOLOGIES",
@@ -26,7 +27,8 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 const outlineBtn =
   "inline-flex rounded-full border border-accent px-6 py-3 font-semibold text-accent transition hover:bg-accent hover:text-charcoal";
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const staff = await getPublicStaff();
   return (
     <article className="bg-charcoal">
       {/* Hero */}
@@ -176,7 +178,7 @@ export default function AboutPage() {
       ))}
 
       {/* 5. Our Team */}
-      <section className="bg-[#1c1c1c] py-20 sm:py-24">
+      <section id="team" className="bg-[#1c1c1c] py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
           <Reveal variant="left">
             <Eyebrow>{a.team.heading}</Eyebrow>
@@ -203,6 +205,25 @@ export default function AboutPage() {
             </Link>
           </Reveal>
         </div>
+        {staff.length > 0 && (
+          <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {staff.map((s) => (
+                <li key={s.id} className="overflow-hidden rounded-2xl border border-white/10 bg-card transition hover:border-accent/60">
+                  {s.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={s.image} alt={s.name} className="aspect-[4/3] w-full object-cover" />
+                  )}
+                  <div className="p-6">
+                    <h3 className="text-xl font-bold">{s.name}</h3>
+                    <p className="mt-1 text-sm font-semibold text-accent">{s.designation}</p>
+                    {s.bio && <p className="mt-3 leading-relaxed text-white/70">{s.bio}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {/* 6. Commitment to Innovation */}

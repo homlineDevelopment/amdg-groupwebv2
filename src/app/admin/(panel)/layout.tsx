@@ -51,6 +51,10 @@ async function Shell({ children }: { children: React.ReactNode }) {
           ],
         },
         {
+          title: "About page",
+          items: [{ href: "/admin/staff", label: "Staff details" }],
+        },
+        {
           title: "Website pop-up",
           items: [{ href: "/admin/enquiry-popup", label: "Enquiry pop-up" }],
         },

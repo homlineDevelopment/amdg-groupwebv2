@@ -37,7 +37,7 @@ async function mutate(
   change: (c: SiteContent) => Partial<Record<string, string>> | void,
 ): Promise<{ fieldErrors?: Record<string, string>; error?: string }> {
   const { data, sha } = await readJson<SiteContent>(CONTENT_FILE, emptyContent);
-  const content: SiteContent = { ...emptyContent, ...data };
+  const content: SiteContent = { ...emptyContent, ...data, staff: data.staff ?? [] };
   const fieldErrors = change(content);
   if (fieldErrors && Object.keys(fieldErrors).length) return { fieldErrors: fieldErrors as Record<string, string> };
   try {
@@ -287,13 +287,54 @@ export async function deleteDepartment(fd: FormData) {
   redirect("/admin/internships?deleted=1");
 }
 
+/* ======================= Staff details ======================= */
+
+export async function saveStaff(_prev: FormState, fd: FormData): Promise<FormState> {
+  const admin = await requireAdmin();
+  const id = fdString(fd, "id", 64);
+  const values = fdValues(fd);
+  const name = fdString(fd, "name", 120);
+  const designation = fdString(fd, "designation", 120);
+  const bio = fdString(fd, "bio", 1000);
+  const image = mediaUrls(fd, "image");
+  const fieldErrors: Record<string, string> = {};
+  if (name.length < 2) fieldErrors.name = "Enter the staff member's name.";
+  if (designation.length < 2) fieldErrors.designation = "Enter their designation, e.g. Web Developer.";
+  if (image === null) fieldErrors.image = "That image isn't valid. Upload it again.";
+  if (Object.keys(fieldErrors).length) return { fieldErrors, values };
+
+  const newId = randomUUID();
+  const result = await mutate(admin, `${id ? "Updated" : "Added"} staff member “${name}”`, (c) => {
+    const fields = { name, designation, bio, image: image![0] ?? "", published: fdBool(fd, "published") };
+    if (id) {
+      const s = c.staff.find((x) => x.id === id);
+      if (!s) return { name: "This staff member no longer exists." };
+      Object.assign(s, fields);
+    } else {
+      c.staff.push({ id: newId, ...fields });
+    }
+  });
+  if (result.fieldErrors || result.error) return { ...result, values };
+  if (!id) redirect(`/admin/staff/${newId}?created=1`);
+  return { ok: true, message: `Staff details saved.${savedNote}`, values };
+}
+
+export async function deleteStaff(fd: FormData) {
+  const admin = await requireAdmin();
+  const id = fdString(fd, "id", 64);
+  await mutate(admin, "Deleted a staff member", (c) => {
+    c.staff = c.staff.filter((s) => s.id !== id);
+  });
+  redirect("/admin/staff?deleted=1");
+}
+
 /* ======================= Publish & order ======================= */
 
-type Kind = "division" | "service" | "project" | "department";
+type Kind = "division" | "service" | "project" | "department" | "staff";
 
 function kindOf(fd: FormData): Kind | null {
   const k = fdString(fd, "kind", 20);
-  return k === "division" || k === "service" || k === "project" || k === "department" ? k : null;
+  return k === "division" || k === "service" || k === "project" || k === "department" || k === "staff" ? k : null;
 }
 
 /** The list that holds an item (services: their division's list). */
@@ -301,6 +342,7 @@ function listOf(c: SiteContent, kind: Kind, id: string): Array<{ id: string; pub
   if (kind === "division") return c.divisions;
   if (kind === "project") return c.projects;
   if (kind === "department") return c.departments;
+  if (kind === "staff") return c.staff;
   return c.divisions.find((d) => d.services.some((s) => s.id === id))?.services;
 }
 

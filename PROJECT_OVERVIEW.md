@@ -49,7 +49,7 @@ This file is for **future developers and maintainers**. It records the architect
 **Key points**
 
 1. **Two kinds of content.**
-   - *Admin-managed* (divisions, services, portfolio, internship courses, and the enquiry pop-up) lives in `content/site.json`, edited at `/admin`. The enquiry pop-up is a card that opens the enquiry form a few seconds after a visit; it is off until an admin turns it on at `/admin/enquiry-popup`, and shows once per browser session.
+   - *Admin-managed* (divisions, services, portfolio, internship courses, staff details shown in "Our Team" on the About page, and the enquiry pop-up) lives in `content/site.json`, edited at `/admin`. The enquiry pop-up is a card that opens the enquiry form a few seconds after a visit; it is off until an admin turns it on at `/admin/enquiry-popup`, and shows once per browser session.
    - *Fixed copy* (headings, contact details, footer, social links) lives in `src/data/*.ts` and changes with a code deploy.
 2. **Storage has three modes**, chosen automatically in `src/lib/store.ts`: Vercel Blob (production), GitHub commits (fallback) and local disk (development). Details in the README.
 3. **Caching.** Public pages read content through `src/lib/content.ts` with `"use cache"`. Saving in the admin refreshes the cache, so Blob and local changes appear immediately.
@@ -128,7 +128,7 @@ If a secret is ever committed or pasted anywhere public, **revoke and replace it
 | Contact email, phone, WhatsApp numbers | `brand` in `src/data/home.ts`, plus `seedSettings` in `src/data/seed.ts` |
 | Footer address, registration number, useful links, social links | `footer` in `src/data/home.ts` |
 | Home, About, Contact and Internships page text | `src/data/home.ts`, `about.ts`, `contactPage.ts`, `internships.ts` |
-| Divisions, services, portfolio projects, internship courses | The admin panel at `/admin` (not the files) |
+| Divisions, services, portfolio projects, internship courses, staff details | The admin panel at `/admin` (not the files) |
 | Enquiry pop-up: on or off, title, message, button | The admin panel at `/admin/enquiry-popup` (`enquiryPopup` in `content/site.json`) |
 | Visitor counter (page views today, week, month, year, and a search by date range of up to 366 days) | The admin panel at `/admin/visits`. Counted by `/api/visit` (`src/lib/analytics.ts`). Needs Vercel Blob: GitHub-only mode can't count, because each save would be a commit. Only daily totals are stored, no IP address, cookie or page. Visitors with Do Not Track on are not counted. |
 | Theme colours | `@theme` block in `src/app/globals.css` (orange accent `#f28c28`) |

@@ -72,10 +72,23 @@ export interface EnquiryPopup {
   buttonLabel: string;
 }
 
+/** A staff member shown in "Our Team" on the About page. */
+export interface StaffItem {
+  id: string;
+  name: string;
+  designation: string;
+  bio: string;
+  /** Photo. Optional. */
+  image: string;
+  published: boolean;
+}
+
 export interface SiteContent {
   divisions: DivisionItem[];
   projects: ProjectItem[];
   departments: DepartmentItem[];
+  /** Staff details; older content has none. */
+  staff: StaffItem[];
   enquiryPopup: EnquiryPopup;
 }
 
