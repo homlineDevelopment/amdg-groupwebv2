@@ -20,7 +20,7 @@ export default async function StaffPage({ searchParams }: PageProps<"/admin/staf
     <>
       <PageHeader
         title="Staff details"
-        description="The people shown in “Our Team” on the About page."
+        description="Only staff marked “Published” are shown in “Our Team” on the About page. Everyone else stays hidden."
         actions={
           <Link href="/admin/staff/new" className={btn.primary}>
             + Add staff member

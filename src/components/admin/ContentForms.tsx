@@ -153,7 +153,7 @@ export function StaffForm({ staff }: { staff?: StaffItem }) {
         <TextArea name="bio" label="About (optional)" defaultValue={staff?.bio} rows={4} hint="A short introduction shown on the About page." />
         <MediaInput name="image" label="Photo (optional)" initial={staff?.image ? [staff.image] : []} hint="A square or portrait photo works best. JPG, PNG, WebP, AVIF or GIF, up to 4 MB." />
       </Section>
-      <CheckboxField name="published" label="Published" defaultChecked={staff?.published ?? true} hint="Hidden staff members don't appear on the website." />
+      <CheckboxField name="published" label="Show on website" defaultChecked={staff?.published ?? false} hint="Only staff with this ticked appear on the About page. Everyone else stays hidden." />
       <SubmitButton>{staff ? "Save changes" : "Add staff member"}</SubmitButton>
     </AdminForm>
   );
