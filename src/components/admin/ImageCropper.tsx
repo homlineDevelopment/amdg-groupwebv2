@@ -24,7 +24,20 @@ function cropFor(iw: number, ih: number, aspect: number, zoom: number, fx: numbe
   return { sx: (iw - sw) * fx, sy: (ih - sh) * fy, sw, sh };
 }
 
-/** Draws the crop onto a canvas, scaled down so its longest edge is at most maxEdge. */
+/**
+ * Zoom at which the whole picture fits inside the frame (below 1 = the frame is
+ * bigger than the picture, so the empty space is filled in).
+ */
+function fitZoomFor(iw: number, ih: number, aspect: number): number {
+  const coverW = iw / ih > aspect ? ih * aspect : iw;
+  const containW = iw / ih > aspect ? iw : ih * aspect;
+  return Math.min(1, coverW / containW);
+}
+
+/**
+ * Draws the crop onto a canvas, scaled down so its longest edge is at most maxEdge.
+ * The crop can be larger than the picture (zoomed out): the empty space is black.
+ */
 function draw(img: HTMLImageElement, crop: Crop, aspect: number, maxEdge: number): HTMLCanvasElement {
   let w = Math.min(Math.round(crop.sw), maxEdge);
   let h = Math.round(w / aspect);
@@ -37,8 +50,11 @@ function draw(img: HTMLImageElement, crop: Crop, aspect: number, maxEdge: number
   canvas.height = h;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("This browser can't resize pictures.");
+  const scale = w / crop.sw;
   ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(img, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, w, h);
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, -crop.sx * scale, -crop.sy * scale, img.naturalWidth * scale, img.naturalHeight * scale);
   return canvas;
 }
 
@@ -82,15 +98,20 @@ export default function ImageCropper({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const previewRef = useRef<HTMLDivElement>(null);
+  const minZoom = img ? fitZoomFor(img.naturalWidth, img.naturalHeight, aspect) : 1;
 
   useEffect(() => {
     const url = URL.createObjectURL(file);
     const el = new Image();
-    el.onload = () => setImg(el);
+    el.onload = () => {
+      // Start with the whole picture visible; the admin can zoom in from there.
+      setZoom(fitZoomFor(el.naturalWidth, el.naturalHeight, aspect));
+      setImg(el);
+    };
     el.onerror = () => setError("This picture couldn't be read. Try another file.");
     el.src = url;
     return () => URL.revokeObjectURL(url);
-  }, [file]);
+  }, [file, aspect]);
 
   useEffect(() => {
     if (!img || !previewRef.current) return;
@@ -137,8 +158,20 @@ export default function ImageCropper({
         <div className="mt-4 grid gap-3">
           <label className="grid gap-1 text-sm text-white/80">
             Zoom
-            <input type="range" min={1} max={3} step={0.01} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} disabled={!img || busy} className="accent-accent" />
+            <input type="range" min={minZoom} max={3} step={0.01} value={zoom} onChange={(e) => setZoom(Number(e.target.value))} disabled={!img || busy} className="accent-accent" />
           </label>
+          <button
+            type="button"
+            onClick={() => {
+              setZoom(minZoom);
+              setFx(0.5);
+              setFy(0.5);
+            }}
+            disabled={!img || busy}
+            className="justify-self-start rounded-lg border border-white/15 px-3 py-1.5 text-sm font-semibold text-white/80 hover:border-accent hover:text-accent disabled:opacity-40"
+          >
+            Fit whole picture
+          </button>
           <label className="grid gap-1 text-sm text-white/80">
             Move left / right
             <input type="range" min={0} max={1} step={0.01} value={fx} onChange={(e) => setFx(Number(e.target.value))} disabled={!img || busy} className="accent-accent" />
