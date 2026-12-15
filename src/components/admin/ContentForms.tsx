@@ -162,10 +162,10 @@ export function StaffForm({ staff }: { staff?: StaffItem }) {
         <MediaInput
           name="image"
           label="Photo (optional)"
-          aspect={4 / 3}
+          aspect={3 / 4}
           exactFormat
           initial={staff?.image ? [staff.image] : []}
-          hint="Must be 4:3. Every photo is cropped to this frame on upload, so crop it to the face. JPG, PNG, WebP, AVIF or GIF, up to 4 MB."
+          hint="Must be portrait 3:4 (for example 354 × 472 px). The whole photo shows on the About page. JPG, PNG, WebP, AVIF or GIF, up to 4 MB."
         />
       </Section>
       <Section title="Personal details (admin only, not shown on the website)">

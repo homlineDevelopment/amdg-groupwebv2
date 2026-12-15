@@ -212,7 +212,7 @@ export default async function AboutPage() {
                 <li key={s.id} className="overflow-hidden rounded-2xl border border-white/10 bg-card transition hover:border-accent/60">
                   {s.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.image} alt={s.name} className="aspect-[4/3] w-full object-cover" />
+                    <img src={s.image} alt={s.name} className="aspect-[3/4] w-full bg-black/40 object-contain" />
                   )}
                   <div className="p-6">
                     <h3 className="text-xl font-bold">{s.name}</h3>
