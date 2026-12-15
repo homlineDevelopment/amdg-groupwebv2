@@ -163,8 +163,9 @@ export function StaffForm({ staff }: { staff?: StaffItem }) {
           name="image"
           label="Photo (optional)"
           aspect={4 / 3}
+          exactFormat
           initial={staff?.image ? [staff.image] : []}
-          hint="Shown on the About page in a 4:3 frame, so crop it to the face. JPG, PNG, WebP, AVIF or GIF, up to 4 MB."
+          hint="Must be 4:3. Every photo is cropped to this frame on upload, so crop it to the face. JPG, PNG, WebP, AVIF or GIF, up to 4 MB."
         />
       </Section>
       <Section title="Personal details (admin only, not shown on the website)">

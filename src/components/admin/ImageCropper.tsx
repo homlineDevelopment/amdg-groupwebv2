@@ -85,10 +85,13 @@ async function toFile(canvas: HTMLCanvasElement, originalName: string): Promise<
 export default function ImageCropper({
   file,
   aspect,
+  allowOriginal = true,
   onClose,
 }: {
   file: File;
   aspect: number;
+  /** When false, the picture must be cropped: “Use original” is hidden. */
+  allowOriginal?: boolean;
   onClose: (result: File | null) => void;
 }) {
   const [img, setImg] = useState<HTMLImageElement | null>(null);
@@ -188,9 +191,11 @@ export default function ImageCropper({
           <button type="button" onClick={() => onClose(null)} disabled={busy} className="rounded-lg px-4 py-2 text-sm font-semibold text-white/70 hover:text-accent disabled:opacity-40">
             Cancel
           </button>
-          <button type="button" onClick={() => onClose(file)} disabled={busy} className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white/80 hover:border-accent hover:text-accent disabled:opacity-40">
-            Use original
-          </button>
+          {allowOriginal && (
+            <button type="button" onClick={() => onClose(file)} disabled={busy} className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-white/80 hover:border-accent hover:text-accent disabled:opacity-40">
+              Use original
+            </button>
+          )}
           <button type="button" onClick={confirm} disabled={!img || busy} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-black hover:brightness-110 disabled:opacity-40">
             {busy ? "Resizing…" : "Use this crop"}
           </button>

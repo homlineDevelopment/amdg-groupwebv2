@@ -16,6 +16,7 @@ export default function MediaInput({
   initial = [],
   hint,
   aspect,
+  exactFormat = false,
 }: {
   name: string;
   label: string;
@@ -24,6 +25,8 @@ export default function MediaInput({
   hint?: string;
   /** Width ÷ height of the frame the website shows, e.g. 4 / 3. When set, each picture is cropped and resized to it before upload. */
   aspect?: number;
+  /** Only the cropped format is accepted: no "Use original", and GIFs are cropped too. Needs `aspect`. */
+  exactFormat?: boolean;
 }) {
   const echoed = useEchoedValue(name);
   const [urls, setUrls] = useState<string[]>(() => {
@@ -46,8 +49,8 @@ export default function MediaInput({
   async function uploadOne(file: File): Promise<string | null> {
     if (!IMAGE_TYPES.includes(file.type)) throw new Error(`“${file.name}” isn't supported. Use ${IMAGE_RULES_LABEL}.`);
     let toSend = file;
-    // Animated GIFs are sent as they are: cropping would keep only one frame.
-    if (aspect && file.type !== "image/gif") {
+    // Animated GIFs are sent as they are (cropping would keep one frame), unless the format is exact.
+    if (aspect && (exactFormat || file.type !== "image/gif")) {
       const cropped = await askCrop(file);
       if (!cropped) return null;
       toSend = cropped;
@@ -142,6 +145,7 @@ export default function MediaInput({
           key={cropping.file.name + cropping.file.size}
           file={cropping.file}
           aspect={aspect ?? 1}
+          allowOriginal={!exactFormat}
           onClose={(result) => {
             cropping.done(result);
             setCropping(null);
