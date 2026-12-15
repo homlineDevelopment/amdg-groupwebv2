@@ -20,8 +20,8 @@ export const metadata: Metadata = {
     "AMDG MEDIA & TECHNOLOGIES is a creative, technology and digital solutions organization operating under AMDG Group of Companies, building ideas and creating opportunities since 2013.",
 };
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-bold tracking-[0.28em] text-accent uppercase">{children}</p>;
+function Eyebrow({ children, className = "text-xs" }: { children: React.ReactNode; className?: string }) {
+  return <p className={`font-bold tracking-[0.28em] text-accent uppercase ${className}`}>{children}</p>;
 }
 
 const outlineBtn =
@@ -181,7 +181,7 @@ export default async function AboutPage() {
       <section id="team" className="bg-[#1c1c1c] py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
           <Reveal variant="left">
-            <Eyebrow>{a.team.heading}</Eyebrow>
+            <Eyebrow className="text-[10px]">{a.team.heading}</Eyebrow>
             <WordReveal as="h2" className="mt-4 text-3xl font-extrabold sm:text-5xl" text={a.team.subheading} />
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-white/75">
               {a.team.paragraphs.map((p) => (
@@ -195,7 +195,7 @@ export default async function AboutPage() {
             <p className="text-sm font-bold tracking-[0.2em] text-white/50 uppercase">{a.team.ecosystemLabel}</p>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {a.team.ecosystem.map((t) => (
-                <li key={t} className="rounded-xl border border-white/10 bg-card px-5 py-4 font-semibold text-white/90 transition hover:border-accent/60">
+                <li key={t} className="flex items-center justify-center rounded-xl border border-white/10 bg-card px-5 py-4 text-center font-semibold text-white/90 transition hover:border-accent/60">
                   {t}
                 </li>
               ))}
