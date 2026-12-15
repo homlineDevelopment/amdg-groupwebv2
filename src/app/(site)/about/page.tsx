@@ -207,16 +207,16 @@ export default async function AboutPage() {
         </div>
         {staff.length > 0 && (
           <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="flex flex-wrap justify-center gap-6">
               {staff.map((s) => (
-                <li key={s.id} className="overflow-hidden rounded-2xl border border-white/10 bg-card transition hover:border-accent/60">
+                <li key={s.id} className="flex aspect-[3/5] w-44 flex-col overflow-hidden rounded-xl border border-white/10 bg-card transition hover:border-accent/60 sm:w-48">
                   {s.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.image} alt={s.name} className="aspect-[3/4] w-full bg-black/40 object-contain" />
+                    <img src={s.image} alt={s.name} className="min-h-0 w-full flex-1 bg-black/40 object-contain" />
                   )}
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold">{s.name}</h3>
-                    <p className="mt-1 text-sm font-semibold text-accent">{s.designation}</p>
+                  <div className="p-3 text-center">
+                    <h3 className="text-sm font-bold">{s.name}</h3>
+                    <p className="mt-0.5 text-xs font-semibold text-accent">{s.designation}</p>
                   </div>
                 </li>
               ))}
