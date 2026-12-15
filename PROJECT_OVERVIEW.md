@@ -69,6 +69,7 @@ This file is for **future developers and maintainers**. It records the architect
 | **`mailto:` links** | Email version of the same forms | Address in `src/data/home.ts` (`brand.email`) | No account or API. It opens the visitor's email app. |
 | **Google Maps embed** | Map on `/contact` | `mapQuery` in `src/data/contactPage.ts` | No API key. |
 | **Social profiles** | Instagram and LinkedIn links (Facebook and YouTube are blank for now) | `footer.social` in `src/data/home.ts` | Entries with an empty `href` are hidden |
+| **Accessibility widget** | Floating toolbar for text size, contrast, colours, reading aids, big cursor and dyslexia font, on the public site only | Loaded by `src/app/(site)/layout.tsx`. Copy in `public/a11y-widget/` (vendored from `github.com/Jerit-Baiju/a11y-widget` at commit `b042f4a`, MIT, licence in `LICENSE.txt`). Font self-hosted in `public/a11y-widget/fonts/`. | No network requests. The upstream "summarize" feature, AI alt-text upload and analytics ping were removed on purpose: they sent visitors' page content to third parties. Upstream updates are not pulled automatically: copy and re-apply the removals by hand. |
 
 **Not used** (so nobody goes looking for them): no database, no email-sending service (SMTP, SendGrid and similar), no analytics or tracking scripts, no payment provider, no CMS.
 
