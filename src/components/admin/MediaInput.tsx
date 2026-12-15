@@ -7,6 +7,7 @@
 import { useRef, useState } from "react";
 import { IMAGE_MAX_BYTES, IMAGE_RULES_LABEL, IMAGE_TYPES, previewSrc } from "@/lib/uploads";
 import { FieldError, useEchoedValue } from "./FormKit";
+import ImageCropper from "./ImageCropper";
 
 export default function MediaInput({
   name,
@@ -14,12 +15,15 @@ export default function MediaInput({
   multiple = false,
   initial = [],
   hint,
+  aspect,
 }: {
   name: string;
   label: string;
   multiple?: boolean;
   initial?: string[];
   hint?: string;
+  /** Width ÷ height of the frame the website shows, e.g. 4 / 3. When set, each picture is cropped and resized to it before upload. */
+  aspect?: number;
 }) {
   const echoed = useEchoedValue(name);
   const [urls, setUrls] = useState<string[]>(() => {
@@ -31,13 +35,26 @@ export default function MediaInput({
   });
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
+  const [cropping, setCropping] = useState<{ file: File; done: (f: File | null) => void } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  async function uploadOne(file: File): Promise<string> {
+  /** Opens the crop step for one picture and resolves with the picture to upload, or null if cancelled. */
+  function askCrop(file: File): Promise<File | null> {
+    return new Promise((done) => setCropping({ file, done }));
+  }
+
+  async function uploadOne(file: File): Promise<string | null> {
     if (!IMAGE_TYPES.includes(file.type)) throw new Error(`“${file.name}” isn't supported. Use ${IMAGE_RULES_LABEL}.`);
-    if (file.size > IMAGE_MAX_BYTES) throw new Error(`“${file.name}” is too large. Use ${IMAGE_RULES_LABEL}.`);
+    let toSend = file;
+    // Animated GIFs are sent as they are: cropping would keep only one frame.
+    if (aspect && file.type !== "image/gif") {
+      const cropped = await askCrop(file);
+      if (!cropped) return null;
+      toSend = cropped;
+    }
+    if (toSend.size > IMAGE_MAX_BYTES) throw new Error(`“${file.name}” is too large. Use ${IMAGE_RULES_LABEL}.`);
     const fd = new FormData();
-    fd.append("file", file);
+    fd.append("file", toSend);
     const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
     const json = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
     if (!res.ok || !json.url) throw new Error(json.error || "Upload failed.");
@@ -51,7 +68,8 @@ export default function MediaInput({
     for (const f of Array.from(files).slice(0, multiple ? 10 : 1)) {
       setBusy(`Uploading ${f.name}…`);
       try {
-        added.push(await uploadOne(f));
+        const url = await uploadOne(f);
+        if (url) added.push(url);
       } catch (e) {
         setError(e instanceof Error ? e.message : "Upload failed.");
       }
@@ -119,6 +137,17 @@ export default function MediaInput({
       </label>
       {error && <p className="mt-1 text-sm text-red-400">{error}</p>}
       <FieldError name={name} />
+      {cropping && (
+        <ImageCropper
+          key={cropping.file.name + cropping.file.size}
+          file={cropping.file}
+          aspect={aspect ?? 1}
+          onClose={(result) => {
+            cropping.done(result);
+            setCropping(null);
+          }}
+        />
+      )}
     </div>
   );
 }

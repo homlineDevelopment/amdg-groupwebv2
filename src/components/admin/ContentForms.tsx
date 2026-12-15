@@ -37,6 +37,7 @@ export function DivisionForm({ division }: { division?: DivisionItem }) {
         <MediaInput
           name="image"
           label="Division image (optional)"
+          aspect={4 / 3}
           initial={division?.image ? [division.image] : []}
           hint="Shown at the top of the homepage flashcard and beside the heading on the division page. JPG, PNG, WebP, AVIF or GIF, up to 4 MB."
         />
@@ -61,7 +62,7 @@ export function ServiceForm({ service, divisionId, divisions }: { service?: Serv
           <SelectField name="divisionId" label="Division" required defaultValue={divisionId} options={divisions.map((d) => ({ value: d.id, label: d.name }))} />
         </div>
         <TextArea name="summary" label="Short summary" defaultValue={service?.summary} rows={2} />
-        <MediaInput name="image" label="Image (optional)" initial={service?.image ? [service.image] : []} />
+        <MediaInput name="image" label="Image (optional)" aspect={16 / 10} initial={service?.image ? [service.image] : []} />
       </Section>
       <Section title="Flashcard back">
         <TextArea name="description" label="Details (optional)" defaultValue={service?.description} rows={3} />
@@ -101,7 +102,14 @@ export function ProjectForm({ project, divisions }: { project?: ProjectItem; div
         <TextArea name="tags" label="Tools / tags" defaultValue={project?.tags.join("\n")} rows={3} hint="One per line, e.g. Next.js." />
       </Section>
       <Section title="Images, videos & links">
-        <MediaInput name="images" label="Images" multiple initial={project?.images ?? []} hint="The first image is the flashcard picture. JPG, PNG, WebP, AVIF or GIF, up to 4 MB each." />
+        <MediaInput
+          name="images"
+          label="Images"
+          multiple
+          aspect={16 / 9}
+          initial={project?.images ?? []}
+          hint="The first image is the flashcard picture. Each picture is cropped to 16:9. JPG, PNG, WebP, AVIF or GIF, up to 4 MB each."
+        />
         <TextArea name="videos" label="Video links (optional)" defaultValue={project?.videos.join("\n")} rows={2} hint="One per line, e.g. a YouTube or Instagram video link." />
         <TextArea
           name="links"
@@ -131,6 +139,7 @@ export function DepartmentForm({ department }: { department?: DepartmentItem }) 
         <MediaInput
           name="image"
           label="Flashcard image (optional)"
+          aspect={16 / 9}
           initial={department?.image ? [department.image] : []}
           hint="Shown at the top of the course flashcard. JPG, PNG, WebP, AVIF or GIF, up to 4 MB."
         />
@@ -150,7 +159,13 @@ export function StaffForm({ staff }: { staff?: StaffItem }) {
           <Field name="name" label="Full name" defaultValue={staff?.name} required />
           <Field name="designation" label="Designation" defaultValue={staff?.designation} required placeholder="Web Developer" />
         </div>
-        <MediaInput name="image" label="Photo (optional)" initial={staff?.image ? [staff.image] : []} hint="Shown on the About page. A square or portrait photo works best. JPG, PNG, WebP, AVIF or GIF, up to 4 MB." />
+        <MediaInput
+          name="image"
+          label="Photo (optional)"
+          aspect={4 / 3}
+          initial={staff?.image ? [staff.image] : []}
+          hint="Shown on the About page in a 4:3 frame, so crop it to the face. JPG, PNG, WebP, AVIF or GIF, up to 4 MB."
+        />
       </Section>
       <Section title="Personal details (admin only, not shown on the website)">
         <div className="grid gap-5 sm:grid-cols-2">
