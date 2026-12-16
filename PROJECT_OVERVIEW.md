@@ -69,7 +69,6 @@ This file is for **future developers and maintainers**. It records the architect
 | **`mailto:` links** | Email version of the same forms | Address in `src/data/home.ts` (`brand.email`) | No account or API. It opens the visitor's email app. |
 | **Google Maps embed** | Map on `/contact` | `mapQuery` in `src/data/contactPage.ts` | No API key. |
 | **Social profiles** | Instagram and LinkedIn links (Facebook and YouTube are blank for now) | `footer.social` in `src/data/home.ts` | Entries with an empty `href` are hidden |
-| **Accessibility widget** | Floating toolbar for text size, contrast, colours, reading aids, big cursor and dyslexia font, on the public site only | Loaded by `src/app/(site)/layout.tsx`. Copy in `public/a11y-widget/` (vendored from `github.com/Jerit-Baiju/a11y-widget` at commit `b042f4a`, MIT, licence in `LICENSE.txt`). Font self-hosted in `public/a11y-widget/fonts/`. | No network requests. The upstream "summarize" feature, AI alt-text upload and analytics ping were removed on purpose: they sent visitors' page content to third parties. Upstream updates are not pulled automatically: copy and re-apply the removals by hand. |
 
 **Not used** (so nobody goes looking for them): no database, no email-sending service (SMTP, SendGrid and similar), no analytics or tracking scripts, no payment provider, no CMS.
 
@@ -131,7 +130,7 @@ If a secret is ever committed or pasted anywhere public, **revoke and replace it
 | Home, About, Contact and Internships page text | `src/data/home.ts`, `about.ts`, `contactPage.ts`, `internships.ts` |
 | Divisions, services, portfolio projects, internship courses, staff details | The admin panel at `/admin` (not the files) |
 | Enquiry pop-up: on or off, title, message, button | The admin panel at `/admin/enquiry-popup` (`enquiryPopup` in `content/site.json`) |
-| Visitor counter (page views today, week, month, year, and a search by date range of up to 366 days) | The admin panel at `/admin/visits`. Counted by `/api/visit` (`src/lib/analytics.ts`). Needs Vercel Blob: GitHub-only mode can't count, because each save would be a commit. Only daily totals are stored, no IP address, cookie or page. Visitors with Do Not Track on are not counted. |
+| Visitor counter (home page views only today, week, month, year, and a search by date range of up to 366 days) | The admin panel at `/admin/visits`. Counted by `/api/visit` (`src/lib/analytics.ts`). Needs Vercel Blob: GitHub-only mode can't count, because each save would be a commit. Only daily totals are stored, no IP address, cookie or page. Visitors with Do Not Track on are not counted. |
 | Theme colours | `@theme` block in `src/app/globals.css` (orange accent `#f28c28`) |
 | Add or remove an admin | `/admin/users` (Super Admin only) |
 | Lost admin access | `npm run admin:reset -- email@example.com` |

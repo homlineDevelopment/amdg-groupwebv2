@@ -2,7 +2,6 @@
  * Public site layout: header, footer, site-wide modals and the scroll progress
  * bar. (The header/footer menus list the divisions from "@/data/home".)
  */
-import Script from "next/script";
 import SiteFooter from "@/components/home/SiteFooter";
 import SiteHeader from "@/components/home/SiteHeader";
 import EnquiryPopup from "@/components/EnquiryPopup";
@@ -31,7 +30,6 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       </main>
       <SiteFooter />
       <VisitCounter />
-      <Script src="/a11y-widget/a11y-widget.js" strategy="afterInteractive" />
       {popup.enabled && (
         <EnquiryPopup title={popup.title} message={popup.message} buttonLabel={popup.buttonLabel || "Send an enquiry"} />
       )}

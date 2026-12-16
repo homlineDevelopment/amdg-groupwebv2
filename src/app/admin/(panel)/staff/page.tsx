@@ -22,9 +22,19 @@ export default async function StaffPage({ searchParams }: PageProps<"/admin/staf
         title="Staff details"
         description="Only staff marked “Published” are shown in “Our Team” on the About page, with their name, photo and designation. Personal details stay in the admin."
         actions={
-          <Link href="/admin/staff/new" className={btn.primary}>
-            + Add staff member
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href="https://amdgattendence-frontend.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={btn.secondary}
+            >
+              Attendance ↗
+            </a>
+            <Link href="/admin/staff/new" className={btn.primary}>
+              + Add staff member
+            </Link>
+          </div>
         }
       />
       {sp.deleted && <Notice tone="success">Staff member deleted.</Notice>}
