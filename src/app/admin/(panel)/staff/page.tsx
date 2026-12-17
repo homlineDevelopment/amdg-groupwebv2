@@ -29,7 +29,7 @@ export default async function StaffPage({ searchParams }: PageProps<"/admin/staf
               rel="noopener noreferrer"
               className={btn.secondary}
             >
-              Attendance ↗
+              Manage staff &amp; intern details ↗
             </a>
             <Link href="/admin/staff/new" className={btn.primary}>
               + Add staff member
